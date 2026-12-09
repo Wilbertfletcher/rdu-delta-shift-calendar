@@ -31,14 +31,14 @@ def test_48_96():
     assert [(d - ANCHOR).days for d in a_days] == [0, 1, 6, 7]
 
 
-def test_24_24_five_six_is_on_off_on_off_on_then_four_off():
-    p = SCHEDULE_PATTERNS["24/24 (5/6)"]
+def test_kelly_is_on_off_on_off_on_then_four_off():
+    p = SCHEDULE_PATTERNS["24/24 Kelly (9-day)"]
     assert len(p) == 9
     a_days = duty_days("A", p, ANCHOR, ANCHOR, ANCHOR + timedelta(days=9))
     assert [(d - ANCHOR).days for d in a_days] == [0, 2, 7, 9]
 
 
-def test_5_6_matches_printed_2027_calendars():
+def test_kelly_matches_printed_2027_calendars():
     # Shift letter for every day, transcribed from the department's printed
     # January, February and March 2027 calendars.
     printed = (
@@ -46,7 +46,7 @@ def test_5_6_matches_printed_2027_calendars():
         "BCBCACABABCBCACABABCBCACABAB"      # February
         "CBCACABABCBCACABABCBCACABABCBCA"   # March
     )
-    p = SCHEDULE_PATTERNS["24/24 (5/6)"]
+    p = SCHEDULE_PATTERNS["24/24 Kelly (9-day)"]
     anchor = date(2027, 1, 2)
     got = "".join(shift_on_duty(date(2027, 1, 1) + timedelta(days=i), p, anchor) for i in range(90))
     assert got == printed
@@ -129,23 +129,59 @@ def test_old_database_is_upgraded(tmp_path):
     assert {w.name: w.on_fire_shift for w in s.list_workers()} == {"Ann": True, "Fletcher": False}
 
 
-# Days each 5/6 worker appears on the printed Jan-Mar 2027 calendars.
+def _on_days(name, shift, anchor, year, month):
+    import calendar
+    p = SCHEDULE_PATTERNS[name]
+    last = calendar.monthrange(year, month)[1]
+    return [d for d in range(1, last + 1) if shift_on_duty(date(year, month, d), p, anchor) == shift]
+
+
+def test_5_6_matches_firehouse_calendar():
+    # firehouse.com calendar, shift=1,-1,1,-1,1,-1,1,-1,1,-6 from 12/21/2026.
+    assert _on_days("24/24 (5/6)", "A", date(2026, 12, 21), 2027, 1) == [5, 7, 9, 11, 13, 20, 22, 24, 26, 28]
+    assert _on_days("24/24 (5/6)", "A", date(2026, 12, 21), 2027, 2)[:5] == [4, 6, 8, 10, 12]
+
+
+def test_48_96_matches_firehouse_calendars():
+    assert _on_days("48/96", "A", date(2026, 12, 27), 2027, 1) == [2, 3, 8, 9, 14, 15, 20, 21, 26, 27]
+    assert _on_days("48/96", "B", date(2026, 12, 27), 2027, 1) == [4, 5, 10, 11, 16, 17, 22, 23, 28, 29]
+
+
+def test_kelly_shifts_match_firehouse_calendars():
+    a = date(2027, 1, 2)
+    assert _on_days("24/24 Kelly (9-day)", "A", a, 2027, 1) == [2, 4, 9, 11, 13, 18, 20, 22, 27, 29, 31]
+    assert _on_days("24/24 Kelly (9-day)", "B", a, 2027, 1) == [3, 5, 7, 12, 14, 16, 21, 23, 25, 30]
+    assert _on_days("24/24 Kelly (9-day)", "C", a, 2027, 1) == [1, 6, 8, 10, 15, 17, 19, 24, 26, 28]
+
+
+# Days each shift worker appears on the printed Jan-Mar 2027 calendars.
 SHEET_DAYS = {
-    ("Reyes", "A"): "1-08 1-15 1-21 1-28 2-01 2-10 2-17 2-24 3-03 3-25 3-30",
-    ("Vonderhide", "A"): "1-01 1-14 1-21 2-04 2-08 2-19 2-24 3-01 3-12 3-18 3-30",
-    ("Kochies", "B"): "1-04 1-11 1-22 2-11 2-15 2-25 3-04 3-10 3-19 3-24 3-31",
-    ("Urbina", "B"): "1-06 1-28 2-04 2-11 2-15 2-25 3-04 3-10 3-17 3-24",
-    ("Killin", "C"): "1-07 1-11 1-20 1-27 2-03 2-12 2-26 3-08 3-17 3-26 3-29",
-    ("Smith", "C"): "1-04 1-13 1-20 1-27 2-05 2-19 3-06 3-11 3-15 3-22",
+    "Reyes": "1-08 1-15 1-21 1-28 2-01 2-10 2-17 2-24 3-03 3-25 3-30",
+    "Vonderhide": "1-01 1-14 1-21 2-04 2-08 2-19 2-24 3-01 3-12 3-18 3-30",
+    "Kochies": "1-04 1-11 1-22 2-11 2-15 2-25 3-04 3-10 3-19 3-24 3-31",
+    "Urbina": "1-06 1-28 2-04 2-11 2-15 2-25 3-04 3-10 3-17 3-24",
+    "Killin": "1-07 1-11 1-20 1-27 2-03 2-12 2-26 3-08 3-17 3-26 3-29",
+    "Smith": "1-04 1-13 1-20 1-27 2-05 2-19 3-06 3-11 3-15 3-22",
+    "Quante": "1-08 1-15 1-18 1-29 2-17 2-22 3-03 3-11 3-15 3-26",
+    "Bryant": "1-06 1-13 1-18 1-25 2-01 2-12 3-01 3-08 3-22 3-31",
+    "Walsh": "1-16 1-22 1-29 2-03 2-10 2-18 2-22 3-05 3-12 3-18 3-25 3-29",
+    "Cates": "1-03 1-10 1-17 1-24 1-30 2-06 2-13 2-20 2-28 3-07 3-14 3-21 3-27",
 }
 
 
-@pytest.mark.parametrize("who,shift", list(SHEET_DAYS))
-def test_5_6_workers_are_off_duty_on_their_printed_days(who, shift):
-    p = SCHEDULE_PATTERNS["24/24 (5/6)"]
-    for md in SHEET_DAYS[(who, shift)].split():
-        m, d = map(int, md.split("-"))
-        assert shift_on_duty(date(2027, m, d), p, date(2027, 1, 2)) != shift, (who, md)
+def test_seed_workers_are_off_fire_duty_on_their_printed_days(tmp_path):
+    from pathlib import Path
+    from rdu_delta.planner import worker_on_fire_duty
+    s = Store(tmp_path / "s.db")
+    s.import_json((Path(__file__).resolve().parent.parent / "seed" / "seed.json").read_text())
+    depts = {d.id: d for d in s.list_departments()}
+    workers = {w.name: w for w in s.list_workers()}
+    for name, days in SHEET_DAYS.items():
+        w = workers[name]
+        assert w.on_fire_shift, name
+        for md in days.split():
+            m, d = map(int, md.split("-"))
+            assert not worker_on_fire_duty(w, depts[w.department_id], date(2027, m, d)), (name, md)
 
 
 def test_seed_loads_only_into_empty_database(tmp_path):

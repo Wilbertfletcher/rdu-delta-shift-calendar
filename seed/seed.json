@@ -1,724 +1,738 @@
 {
- "departments": [
-  {
-   "id": 1,
-   "name": "Fire Department (5/6)",
-   "schedule": "24/24 (5/6)",
-   "custom_pattern": null,
-   "anchor_date": "2027-01-02"
-  }
- ],
- "workers": [
-  {
-   "id": 1,
-   "name": "Reyes",
-   "department_id": 1,
-   "shift": "A",
-   "preferred_weekdays": "[]",
-   "preferred_dates": "[]",
-   "unavailable_dates": "[]",
-   "phone": "",
-   "notes": "",
-   "available_weekdays": "[]"
-  },
-  {
-   "id": 2,
-   "name": "Vonderhide",
-   "department_id": 1,
-   "shift": "A",
-   "preferred_weekdays": "[]",
-   "preferred_dates": "[]",
-   "unavailable_dates": "[]",
-   "phone": "",
-   "notes": "",
-   "available_weekdays": "[]"
-  },
-  {
-   "id": 3,
-   "name": "Kochies",
-   "department_id": 1,
-   "shift": "B",
-   "preferred_weekdays": "[]",
-   "preferred_dates": "[]",
-   "unavailable_dates": "[]",
-   "phone": "",
-   "notes": "",
-   "available_weekdays": "[]"
-  },
-  {
-   "id": 4,
-   "name": "Urbina",
-   "department_id": 1,
-   "shift": "B",
-   "preferred_weekdays": "[]",
-   "preferred_dates": "[]",
-   "unavailable_dates": "[]",
-   "phone": "",
-   "notes": "",
-   "available_weekdays": "[]"
-  },
-  {
-   "id": 5,
-   "name": "Killin",
-   "department_id": 1,
-   "shift": "C",
-   "preferred_weekdays": "[]",
-   "preferred_dates": "[]",
-   "unavailable_dates": "[]",
-   "phone": "",
-   "notes": "",
-   "available_weekdays": "[]"
-  },
-  {
-   "id": 6,
-   "name": "Smith",
-   "department_id": 1,
-   "shift": "C",
-   "preferred_weekdays": "[]",
-   "preferred_dates": "[]",
-   "unavailable_dates": "[]",
-   "phone": "",
-   "notes": "",
-   "available_weekdays": "[]"
-  },
-  {
-   "id": 7,
-   "name": "Fletcher",
-   "department_id": null,
-   "shift": null,
-   "preferred_weekdays": "[6]",
-   "preferred_dates": "[]",
-   "unavailable_dates": "[]",
-   "phone": "",
-   "notes": "",
-   "available_weekdays": "[6]"
-  },
-  {
-   "id": 8,
-   "name": "Hash",
-   "department_id": null,
-   "shift": null,
-   "preferred_weekdays": "[5, 6]",
-   "preferred_dates": "[]",
-   "unavailable_dates": "[]",
-   "phone": "",
-   "notes": "",
-   "available_weekdays": "[5, 6]"
-  },
-  {
-   "id": 9,
-   "name": "Kendili",
-   "department_id": null,
-   "shift": null,
-   "preferred_weekdays": "[5, 6]",
-   "preferred_dates": "[]",
-   "unavailable_dates": "[]",
-   "phone": "",
-   "notes": "",
-   "available_weekdays": "[5, 6]"
-  },
-  {
-   "id": 10,
-   "name": "Cates",
-   "department_id": null,
-   "shift": null,
-   "preferred_weekdays": "[5, 6]",
-   "preferred_dates": "[]",
-   "unavailable_dates": "[]",
-   "phone": "",
-   "notes": "",
-   "available_weekdays": "[5, 6]"
-  },
-  {
-   "id": 11,
-   "name": "Bryant",
-   "department_id": null,
-   "shift": null,
-   "preferred_weekdays": "[]",
-   "preferred_dates": "[]",
-   "unavailable_dates": "[]",
-   "phone": "",
-   "notes": "Fire department and shift not entered yet",
-   "available_weekdays": "[]"
-  },
-  {
-   "id": 12,
-   "name": "Morgan",
-   "department_id": null,
-   "shift": null,
-   "preferred_weekdays": "[]",
-   "preferred_dates": "[]",
-   "unavailable_dates": "[]",
-   "phone": "",
-   "notes": "Fire department and shift not entered yet",
-   "available_weekdays": "[]"
-  },
-  {
-   "id": 13,
-   "name": "Quante",
-   "department_id": null,
-   "shift": null,
-   "preferred_weekdays": "[]",
-   "preferred_dates": "[]",
-   "unavailable_dates": "[]",
-   "phone": "",
-   "notes": "Fire department and shift not entered yet",
-   "available_weekdays": "[]"
-  },
-  {
-   "id": 14,
-   "name": "Walsh",
-   "department_id": null,
-   "shift": null,
-   "preferred_weekdays": "[]",
-   "preferred_dates": "[]",
-   "unavailable_dates": "[]",
-   "phone": "",
-   "notes": "Fire department and shift not entered yet",
-   "available_weekdays": "[]"
-  }
- ],
- "flight_days": [
-  {
-   "day": "2027-01-01",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-01-02",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-01-03",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-01-04",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-01-05",
-   "needed": 0,
-   "workers_needed": 0,
-   "note": ""
-  },
-  {
-   "day": "2027-01-06",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-01-07",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-01-08",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-01-09",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-01-10",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-01-11",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-01-12",
-   "needed": 0,
-   "workers_needed": 0,
-   "note": ""
-  },
-  {
-   "day": "2027-01-13",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-01-14",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-01-15",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-01-16",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-01-17",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-01-18",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-01-19",
-   "needed": 0,
-   "workers_needed": 0,
-   "note": ""
-  },
-  {
-   "day": "2027-01-20",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-01-21",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-01-22",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-01-23",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-01-24",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-01-25",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-01-26",
-   "needed": 0,
-   "workers_needed": 0,
-   "note": ""
-  },
-  {
-   "day": "2027-01-27",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-01-28",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-01-29",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-01-30",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-01-31",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-02-01",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-02-02",
-   "needed": 0,
-   "workers_needed": 0,
-   "note": ""
-  },
-  {
-   "day": "2027-02-03",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-02-04",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-02-05",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-02-06",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-02-07",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-02-08",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-02-09",
-   "needed": 0,
-   "workers_needed": 0,
-   "note": ""
-  },
-  {
-   "day": "2027-02-10",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-02-11",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-02-12",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-02-13",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-02-14",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-02-15",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-02-16",
-   "needed": 0,
-   "workers_needed": 0,
-   "note": ""
-  },
-  {
-   "day": "2027-02-17",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-02-18",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-02-19",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-02-20",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-02-21",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-02-22",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-02-23",
-   "needed": 0,
-   "workers_needed": 0,
-   "note": ""
-  },
-  {
-   "day": "2027-02-24",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-02-25",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-02-26",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-02-27",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-02-28",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-03-01",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-03-02",
-   "needed": 0,
-   "workers_needed": 0,
-   "note": ""
-  },
-  {
-   "day": "2027-03-03",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-03-04",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-03-05",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-03-06",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-03-07",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-03-08",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-03-09",
-   "needed": 0,
-   "workers_needed": 0,
-   "note": ""
-  },
-  {
-   "day": "2027-03-10",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-03-11",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-03-12",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-03-13",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-03-14",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-03-15",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-03-16",
-   "needed": 0,
-   "workers_needed": 0,
-   "note": ""
-  },
-  {
-   "day": "2027-03-17",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-03-18",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-03-19",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-03-20",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-03-21",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-03-22",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-03-23",
-   "needed": 0,
-   "workers_needed": 0,
-   "note": ""
-  },
-  {
-   "day": "2027-03-24",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-03-25",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-03-26",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-03-27",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-03-28",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-03-29",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-03-30",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  },
-  {
-   "day": "2027-03-31",
-   "needed": 1,
-   "workers_needed": 2,
-   "note": ""
-  }
- ],
- "settings": []
+  "departments": [
+    {
+      "id": 1,
+      "name": "Kelly department (9-day)",
+      "schedule": "24/24 Kelly (9-day)",
+      "custom_pattern": null,
+      "anchor_date": "2027-01-02"
+    },
+    {
+      "id": 2,
+      "name": "5/6 department",
+      "schedule": "24/24 (5/6)",
+      "custom_pattern": null,
+      "anchor_date": "2026-12-21"
+    },
+    {
+      "id": 3,
+      "name": "48/96 department",
+      "schedule": "48/96",
+      "custom_pattern": null,
+      "anchor_date": "2026-12-27"
+    }
+  ],
+  "workers": [
+    {
+      "id": 1,
+      "name": "Reyes",
+      "department_id": 1,
+      "shift": "A",
+      "preferred_weekdays": "[]",
+      "preferred_dates": "[]",
+      "unavailable_dates": "[]",
+      "phone": "",
+      "notes": "",
+      "available_weekdays": "[]"
+    },
+    {
+      "id": 2,
+      "name": "Vonderhide",
+      "department_id": 1,
+      "shift": "A",
+      "preferred_weekdays": "[]",
+      "preferred_dates": "[]",
+      "unavailable_dates": "[]",
+      "phone": "",
+      "notes": "",
+      "available_weekdays": "[]"
+    },
+    {
+      "id": 3,
+      "name": "Cates",
+      "department_id": 1,
+      "shift": "A",
+      "preferred_weekdays": "[5, 6]",
+      "preferred_dates": "[]",
+      "unavailable_dates": "[]",
+      "phone": "",
+      "notes": "",
+      "available_weekdays": "[]"
+    },
+    {
+      "id": 4,
+      "name": "Kochies",
+      "department_id": 1,
+      "shift": "B",
+      "preferred_weekdays": "[]",
+      "preferred_dates": "[]",
+      "unavailable_dates": "[]",
+      "phone": "",
+      "notes": "",
+      "available_weekdays": "[]"
+    },
+    {
+      "id": 5,
+      "name": "Urbina",
+      "department_id": 1,
+      "shift": "B",
+      "preferred_weekdays": "[]",
+      "preferred_dates": "[]",
+      "unavailable_dates": "[]",
+      "phone": "",
+      "notes": "",
+      "available_weekdays": "[]"
+    },
+    {
+      "id": 6,
+      "name": "Killin",
+      "department_id": 1,
+      "shift": "C",
+      "preferred_weekdays": "[]",
+      "preferred_dates": "[]",
+      "unavailable_dates": "[]",
+      "phone": "",
+      "notes": "",
+      "available_weekdays": "[]"
+    },
+    {
+      "id": 7,
+      "name": "Smith",
+      "department_id": 1,
+      "shift": "C",
+      "preferred_weekdays": "[]",
+      "preferred_dates": "[]",
+      "unavailable_dates": "[]",
+      "phone": "",
+      "notes": "",
+      "available_weekdays": "[]"
+    },
+    {
+      "id": 8,
+      "name": "Quante",
+      "department_id": 2,
+      "shift": "A",
+      "preferred_weekdays": "[]",
+      "preferred_dates": "[]",
+      "unavailable_dates": "[]",
+      "phone": "",
+      "notes": "",
+      "available_weekdays": "[]"
+    },
+    {
+      "id": 9,
+      "name": "Walsh",
+      "department_id": 3,
+      "shift": "A",
+      "preferred_weekdays": "[]",
+      "preferred_dates": "[]",
+      "unavailable_dates": "[]",
+      "phone": "",
+      "notes": "",
+      "available_weekdays": "[]"
+    },
+    {
+      "id": 10,
+      "name": "Bryant",
+      "department_id": 3,
+      "shift": "B",
+      "preferred_weekdays": "[]",
+      "preferred_dates": "[]",
+      "unavailable_dates": "[]",
+      "phone": "",
+      "notes": "",
+      "available_weekdays": "[]"
+    },
+    {
+      "id": 11,
+      "name": "Fletcher",
+      "department_id": null,
+      "shift": null,
+      "preferred_weekdays": "[6]",
+      "preferred_dates": "[]",
+      "unavailable_dates": "[]",
+      "phone": "",
+      "notes": "",
+      "available_weekdays": "[6]"
+    },
+    {
+      "id": 12,
+      "name": "Hash",
+      "department_id": null,
+      "shift": null,
+      "preferred_weekdays": "[5, 6]",
+      "preferred_dates": "[]",
+      "unavailable_dates": "[]",
+      "phone": "",
+      "notes": "",
+      "available_weekdays": "[5, 6]"
+    },
+    {
+      "id": 13,
+      "name": "Kendili",
+      "department_id": null,
+      "shift": null,
+      "preferred_weekdays": "[5, 6]",
+      "preferred_dates": "[]",
+      "unavailable_dates": "[]",
+      "phone": "",
+      "notes": "",
+      "available_weekdays": "[5, 6]"
+    },
+    {
+      "id": 14,
+      "name": "Morgan",
+      "department_id": null,
+      "shift": null,
+      "preferred_weekdays": "[]",
+      "preferred_dates": "[]",
+      "unavailable_dates": "[]",
+      "phone": "",
+      "notes": "Fire department and shift not entered yet",
+      "available_weekdays": "[]"
+    }
+  ],
+  "flight_days": [
+    {
+      "day": "2027-01-01",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-01-02",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-01-03",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-01-04",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-01-05",
+      "needed": 0,
+      "workers_needed": 0,
+      "note": ""
+    },
+    {
+      "day": "2027-01-06",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-01-07",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-01-08",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-01-09",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-01-10",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-01-11",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-01-12",
+      "needed": 0,
+      "workers_needed": 0,
+      "note": ""
+    },
+    {
+      "day": "2027-01-13",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-01-14",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-01-15",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-01-16",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-01-17",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-01-18",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-01-19",
+      "needed": 0,
+      "workers_needed": 0,
+      "note": ""
+    },
+    {
+      "day": "2027-01-20",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-01-21",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-01-22",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-01-23",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-01-24",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-01-25",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-01-26",
+      "needed": 0,
+      "workers_needed": 0,
+      "note": ""
+    },
+    {
+      "day": "2027-01-27",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-01-28",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-01-29",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-01-30",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-01-31",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-02-01",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-02-02",
+      "needed": 0,
+      "workers_needed": 0,
+      "note": ""
+    },
+    {
+      "day": "2027-02-03",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-02-04",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-02-05",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-02-06",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-02-07",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-02-08",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-02-09",
+      "needed": 0,
+      "workers_needed": 0,
+      "note": ""
+    },
+    {
+      "day": "2027-02-10",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-02-11",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-02-12",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-02-13",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-02-14",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-02-15",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-02-16",
+      "needed": 0,
+      "workers_needed": 0,
+      "note": ""
+    },
+    {
+      "day": "2027-02-17",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-02-18",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-02-19",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-02-20",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-02-21",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-02-22",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-02-23",
+      "needed": 0,
+      "workers_needed": 0,
+      "note": ""
+    },
+    {
+      "day": "2027-02-24",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-02-25",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-02-26",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-02-27",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-02-28",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-03-01",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-03-02",
+      "needed": 0,
+      "workers_needed": 0,
+      "note": ""
+    },
+    {
+      "day": "2027-03-03",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-03-04",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-03-05",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-03-06",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-03-07",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-03-08",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-03-09",
+      "needed": 0,
+      "workers_needed": 0,
+      "note": ""
+    },
+    {
+      "day": "2027-03-10",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-03-11",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-03-12",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-03-13",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-03-14",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-03-15",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-03-16",
+      "needed": 0,
+      "workers_needed": 0,
+      "note": ""
+    },
+    {
+      "day": "2027-03-17",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-03-18",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-03-19",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-03-20",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-03-21",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-03-22",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-03-23",
+      "needed": 0,
+      "workers_needed": 0,
+      "note": ""
+    },
+    {
+      "day": "2027-03-24",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-03-25",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-03-26",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-03-27",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-03-28",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-03-29",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-03-30",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2027-03-31",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    }
+  ],
+  "settings": []
 }

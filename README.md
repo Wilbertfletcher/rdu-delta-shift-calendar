@@ -21,7 +21,8 @@ There are always three platoons: A, B and C. Each department picks one rotation:
 |---------------|-----------------------------------------------------|--------|
 | 24/48         | 24 on, 48 off — `ABC`                               | 3 days |
 | 48/96         | 48 on, 96 off — `AABBCC`                            | 6 days |
-| 24/24 (5/6)   | 24 on/24 off/24 on/24 off/24 on, then 4 days off — `ABABCBCAC` | 9 days |
+| 24/24 (5/6)   | 5 shifts of 24 on/24 off, then 6 days off — `ABABACACACBCBCB` | 15 days |
+| 24/24 Kelly (9-day) | 24 on/24 off/24 on/24 off/24 on, then 4 days off — `ABABCBCAC` | 9 days |
 | Custom        | any string of A/B/C, one letter per day            | any    |
 
 Each department also has an **anchor date**: a day on which A shift starts the cycle.
