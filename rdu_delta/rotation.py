@@ -17,17 +17,18 @@ SCHEDULE_PATTERNS: dict[str, str] = {
     "24/48": "ABC",
     # 48 on / 96 off: two days on, four days off.
     "48/96": "AABBCC",
-    # 5/6: five 24-hour shifts worked every other day (24 on / 24 off), then 6 days
-    # off. Each platoon: on days 0,2,4,6,8 of a 15-day cycle; the three platoons
-    # interleave so exactly one is on duty every day.
-    "24/24 (5/6)": "ABABACACACBCBCB",
+    # 24 on / 24 off / 24 on / 24 off / 24 on, then 4 days off (9-day cycle).
+    # Verified against the department's printed Jan-Mar 2027 calendars
+    # (tests/test_rotation_planner.py::test_5_6_matches_printed_2027_calendars).
+    "24/24 (5/6)": "ABABCBCAC",
 }
 
 SCHEDULE_DESCRIPTIONS: dict[str, str] = {
     "24/48": "24 hours on, 48 hours off (3-day cycle).",
     "48/96": "48 hours on, 96 hours off (6-day cycle).",
     "24/24 (5/6)": (
-        "5 shifts of 24 on / 24 off, then 6 straight days off (15-day cycle)."
+        "24 on / 24 off / 24 on / 24 off / 24 on, then 4 days off (9-day cycle). "
+        "Anchor example: Jan 2, 2027 (A shift)."
     ),
     "Custom": "Type one letter (A, B or C) per day for one full cycle.",
 }

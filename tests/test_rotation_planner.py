@@ -31,20 +31,25 @@ def test_48_96():
     assert [(d - ANCHOR).days for d in a_days] == [0, 1, 6, 7]
 
 
-def test_24_24_five_six_is_five_alternate_shifts_then_six_days_off():
+def test_24_24_five_six_is_on_off_on_off_on_then_four_off():
     p = SCHEDULE_PATTERNS["24/24 (5/6)"]
-    assert len(p) == 15
-    for s in "ABC":
-        days = duty_days(s, p, ANCHOR, ANCHOR, ANCHOR + timedelta(days=90))
-        gaps = [(b - a).days for a, b in zip(days, days[1:])]
-        # Gap 2 = 24 on / 24 off; gap 7 = 6 straight days off between shifts.
-        assert sorted(set(gaps)) == [2, 7]
-        # Every complete run between two 6-day breaks is exactly 5 shifts.
-        breaks = [i for i, g in enumerate(gaps) if g == 7]
-        assert len(breaks) >= 2
-        assert all(b - a == 5 for a, b in zip(breaks, breaks[1:]))
-    a_days = duty_days("A", p, ANCHOR, ANCHOR, ANCHOR + timedelta(days=16))
-    assert [(d - ANCHOR).days for d in a_days] == [0, 2, 4, 6, 8, 15]
+    assert len(p) == 9
+    a_days = duty_days("A", p, ANCHOR, ANCHOR, ANCHOR + timedelta(days=9))
+    assert [(d - ANCHOR).days for d in a_days] == [0, 2, 7, 9]
+
+
+def test_5_6_matches_printed_2027_calendars():
+    # Shift letter for every day, transcribed from the department's printed
+    # January, February and March 2027 calendars.
+    printed = (
+        "CABABCBCACABABCBCACABABCBCACABA"   # January
+        "BCBCACABABCBCACABABCBCACABAB"      # February
+        "CBCACABABCBCACABABCBCACABABCBCA"   # March
+    )
+    p = SCHEDULE_PATTERNS["24/24 (5/6)"]
+    anchor = date(2027, 1, 2)
+    got = "".join(shift_on_duty(date(2027, 1, 1) + timedelta(days=i), p, anchor) for i in range(90))
+    assert got == printed
 
 
 def test_rest_day_after():
