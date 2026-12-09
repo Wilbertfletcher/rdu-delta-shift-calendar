@@ -104,6 +104,21 @@ table.cal td.today {outline:3px solid #c8102e; outline-offset:-3px;}
 .yr td.fd {color:#c8102e; font-weight:800;}
 .yr td.mine {background:#1f3a5f; color:#fff; font-weight:800;}
 .yr td.today {outline:2px solid #c8102e; outline-offset:-2px;}
+.bd {background:#fff; border-radius:12px; overflow:hidden; border:1px solid #dfe5ee;}
+.bd .hd {background:#132c4a; color:#fff; padding:12px 14px;}
+.bd .hd b {font-size:1.1rem; display:block;}
+.bd .hd span {font-size:0.72rem; letter-spacing:.06em; color:#cfe0f5; font-weight:700;}
+.bd table {width:100%; border-collapse:separate; border-spacing:0; font-size:0.85rem;}
+.bd th {color:#34557a; font-size:0.7rem; letter-spacing:.05em; text-align:center; padding:8px 4px;
+        border-bottom:1px solid #dfe5ee;}
+.bd th:first-child, .bd td:first-child {text-align:left; padding-left:12px;}
+.bd td {text-align:center; padding:6px 4px; color:#1d2b3a; border:0 !important;}
+.bd th {border:0 !important; border-bottom:1px solid #dfe5ee !important;}
+.bd tr {border:0 !important;}
+.bd tr:nth-child(even) td {background:#edf3fa;}
+.bd td.tot {font-weight:800; color:#16436f;}
+.bd tr.me td {background:#ffe9b3 !important; font-weight:700;}
+.bd tr.all td {background:#132c4a !important; color:#fff; font-weight:800;}
 .legend span {display:inline-block; padding:1px 8px; border-radius:4px; margin:2px 6px 2px 0;
               font-size:0.8rem;}
 </style>
@@ -195,6 +210,34 @@ def render_year(year: int, plans: dict[date, DayPlan],
     return "".join(out)
 
 
+def render_breakdown(year: int, plans: dict[date, DayPlan], workers: list[Worker],
+                     focus: Worker | None) -> str:
+    """Per-person count of suggested Delta days: one column per month with flights, plus the year."""
+    months = sorted({d.month for d, p in plans.items() if p.needed})
+    counts = {w.id: {m: 0 for m in months} for w in workers}
+    for d, p in plans.items():
+        for w in p.assigned:
+            counts[w.id][d.month] += 1
+    rows = sorted(workers, key=lambda w: (-sum(counts[w.id].values()), w.name.lower()))
+    head = "".join(f"<th>{calendar.month_abbr[m].upper()}</th>" for m in months)
+    body = []
+    for w in rows:
+        c = counts[w.id]
+        cls = " class='me'" if focus and w.id == focus.id else ""
+        body.append(f"<tr{cls}><td>{html.escape(w.name)}</td>"
+                    + "".join(f"<td>{c[m]}</td>" for m in months)
+                    + f"<td class='tot'>{sum(c.values())}</td></tr>")
+    month_tot = {m: sum(counts[w.id][m] for w in workers) for m in months}
+    body.append("<tr class='all'><td>All shifts</td>"
+                + "".join(f"<td>{month_tot[m]}</td>" for m in months)
+                + f"<td>{sum(month_tot.values())}</td></tr>")
+    span = (f"{calendar.month_name[months[0]].upper()}–{calendar.month_name[months[-1]].upper()} {year}"
+            if len(months) > 1 else f"{calendar.month_name[months[0]].upper()} {year}")
+    return (f"<div class='bd'><div class='hd'><b>Delta shift breakdown</b>"
+            f"<span>{span} / {len(workers)} PEOPLE</span></div>"
+            f"<table><tr><th>NAME</th>{head}<th>TOTAL</th></tr>{''.join(body)}</table></div>")
+
+
 def page_calendar() -> None:
     st.title("✈️ RDU Delta Shift Calendar")
     departments = store.list_departments()
@@ -220,31 +263,40 @@ def page_calendar() -> None:
                  for i in range((date(year + 1, 1, 1) - date(year, 1, 1)).days)]
     year_plans = {p.day: p for p in plan_days(year_days, workers, departments, flights, rest_day_after())}
 
-    if view == "Year":
-        st.markdown(
-            "<div class='legend'><span style='background:#ffd9a8'>Flights – short</span>"
-            "<span style='background:#cdebd3'>Flights – staffed</span>"
-            "<span style='background:#e6e9ee'>No flights</span>"
-            + ("<span style='color:#c8102e;font-weight:800'>Red number = fire duty</span>"
-               "<span style='background:#1f3a5f;color:#fff'>Your Delta day</span>" if focus else "")
-            + "</div>",
-            unsafe_allow_html=True,
-        )
-        st.markdown(render_year(year, year_plans, focus, focus_dept), unsafe_allow_html=True)
-        st.caption("Tap or hover over a day to see who's working. Pick a worker above to see "
-                   "their fire-duty days and Delta days for the whole year.")
-        plans = year_plans
-        period = str(year)
-    else:
-        plans = {d: p for d, p in year_plans.items() if d.month == month}
-        period = f"{calendar.month_name[month]} {year}"
-        st.markdown(render_calendar(year, int(month), plans, focus, focus_dept), unsafe_allow_html=True)
-        st.caption(
-            "Orange = flights need workers (still short) · Green = fully staffed · Grey = no flights · "
-            "★ = worker asked for this day · 🚒 = highlighted worker is on fire-department duty. "
-            "Names are the suggested roster: people off fire duty, preferred days first, "
-            "then spread evenly."
-        )
+    has_flights = any(p.needed for p in year_plans.values())
+    left, right = st.columns([3, 2] if view == "Year" else [5, 2]) if has_flights else (st.container(), None)
+    with left:
+        if view == "Year":
+            st.markdown(
+                "<div class='legend'><span style='background:#ffd9a8'>Flights – short</span>"
+                "<span style='background:#cdebd3'>Flights – staffed</span>"
+                "<span style='background:#e6e9ee'>No flights</span>"
+                + ("<span style='color:#c8102e;font-weight:800'>Red number = fire duty</span>"
+                   "<span style='background:#1f3a5f;color:#fff'>Your Delta day</span>" if focus else "")
+                + "</div>",
+                unsafe_allow_html=True,
+            )
+            st.markdown(render_year(year, year_plans, focus, focus_dept), unsafe_allow_html=True)
+            st.caption("Tap or hover over a day to see who's working. Pick a worker above to see "
+                       "their fire-duty days and Delta days for the whole year.")
+            plans = year_plans
+            period = str(year)
+        else:
+            plans = {d: p for d, p in year_plans.items() if d.month == month}
+            period = f"{calendar.month_name[month]} {year}"
+            st.markdown(render_calendar(year, int(month), plans, focus, focus_dept), unsafe_allow_html=True)
+            st.caption(
+                "Orange = flights need workers (still short) · Green = fully staffed · Grey = no flights · "
+                "★ = worker asked for this day · 🚒 = highlighted worker is on fire-department duty. "
+                "Names are the suggested roster: people off fire duty, preferred days first, "
+                "then spread evenly."
+            )
+
+    if right is not None:
+        with right:
+            st.markdown(render_breakdown(year, year_plans, workers, focus), unsafe_allow_html=True)
+            st.caption(f"Delta days each person is on the suggested roster in {year}. "
+                       "One roster listing = one shift.")
 
     needed = [p for p in plans.values() if p.needed]
     if not needed:
