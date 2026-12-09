@@ -14,7 +14,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from rdu_delta.planner import DayPlan, plan_days, worker_on_fire_duty, works_that_weekday
+from rdu_delta.planner import DayPlan, plan_days, trade, worker_on_fire_duty, works_that_weekday
 from rdu_delta.rotation import (
     SCHEDULE_DESCRIPTIONS,
     SCHEDULE_PATTERNS,
@@ -55,6 +55,14 @@ def admin_password() -> str | None:
     except Exception:  # no secrets.toml at all
         pass
     return os.environ.get("ADMIN_PASSWORD")
+
+
+def year_plan(year: int, workers, departments, flights) -> dict[date, DayPlan]:
+    """The roster for a whole year: hand-edited days as set, the rest suggested."""
+    days = [date(year, 1, 1) + timedelta(days=i)
+            for i in range((date(year + 1, 1, 1) - date(year, 1, 1)).days)]
+    plans = plan_days(days, workers, departments, flights, rest_day_after(), store.list_overrides())
+    return {p.day: p for p in plans}
 
 
 def rest_day_after() -> bool:
@@ -144,7 +152,7 @@ def render_calendar(year: int, month: int, plans: dict[date, DayPlan],
                 pass
             elif p.needed:
                 cls.append("full" if p.shortfall == 0 else "need")
-                label = f"✈ Need {p.workers_needed}"
+                label = f"✈ Need {p.workers_needed}" + (" ✎" if p.edited else "")
                 body.append(f"<span class='badge {'b-ok' if p.shortfall == 0 else 'b-need'}'>{label}</span><br>")
             else:
                 cls.append("none")
@@ -259,9 +267,7 @@ def page_calendar() -> None:
     focus_dept = depts.get(focus.department_id) if focus else None
 
     # One roster for the whole year, so month and year views always agree.
-    year_days = [date(year, 1, 1) + timedelta(days=i)
-                 for i in range((date(year + 1, 1, 1) - date(year, 1, 1)).days)]
-    year_plans = {p.day: p for p in plan_days(year_days, workers, departments, flights, rest_day_after())}
+    year_plans = year_plan(year, workers, departments, flights)
 
     has_flights = any(p.needed for p in year_plans.values())
     left, right = st.columns([3, 2] if view == "Year" else [5, 2]) if has_flights else (st.container(), None)
@@ -287,7 +293,8 @@ def page_calendar() -> None:
             st.markdown(render_calendar(year, int(month), plans, focus, focus_dept), unsafe_allow_html=True)
             st.caption(
                 "Orange = flights need workers (still short) · Green = fully staffed · Grey = no flights · "
-                "★ = worker asked for this day · 🚒 = highlighted worker is on fire-department duty. "
+                "★ = worker asked for this day · ✎ = roster changed by hand (trade) · "
+            "🚒 = highlighted worker is on fire-department duty. "
                 "Names are the suggested roster: people off fire duty, preferred days first, "
                 "then spread evenly."
             )
@@ -339,9 +346,7 @@ def page_breakdown() -> None:
     who = c2.selectbox("Highlight a worker", ["Everyone"] + [w.name for w in workers], key="bd_who")
     focus = next((w for w in workers if w.name == who), None)
 
-    year_days = [date(year, 1, 1) + timedelta(days=i)
-                 for i in range((date(year + 1, 1, 1) - date(year, 1, 1)).days)]
-    plans = {p.day: p for p in plan_days(year_days, workers, departments, flights, rest_day_after())}
+    plans = year_plan(year, workers, departments, flights)
     if not any(p.needed for p in plans.values()):
         st.info(f"No flight days that need workers have been entered for {year} yet.")
         return
@@ -505,6 +510,128 @@ def admin_flight_days() -> None:
         st.rerun()
 
 
+def admin_roster() -> None:
+    st.subheader("Edit roster")
+    st.caption(
+        "Remove someone, add someone, or record a trade. A changed day keeps your roster "
+        "instead of the suggestion and shows ✎ on the calendar. Other days are not affected."
+    )
+    departments, workers, flights = store.list_departments(), store.list_workers(), store.list_flight_days()
+    depts = {d.id: d for d in departments}
+    by_id = {w.id: w for w in workers}
+    needed_days = sorted(d for d, f in flights.items() if f.needed)
+    if not needed_days or not workers:
+        st.info("Add flight days and workers first.")
+        return
+    plans: dict[date, DayPlan] = {}
+    for y in sorted({d.year for d in needed_days}):
+        plans.update(year_plan(y, workers, departments, flights))
+    rosters = {d: [w.id for w in plans[d].assigned] for d in needed_days}
+
+    def conflict(w: Worker, d: date) -> str:
+        if worker_on_fire_duty(w, depts.get(w.department_id), d, rest_day_after()):
+            return "on fire duty"
+        if not works_that_weekday(w, d):
+            return f"doesn't work {WEEKDAYS[d.weekday()]}s"
+        if d in w.unavailable_dates:
+            return "marked this day unavailable"
+        return ""
+
+    def save(changes: dict[date, list[int]]) -> None:
+        for d, ids in changes.items():
+            store.set_override(d, ids)
+
+    upcoming = next((d for d in needed_days if d >= date.today()), needed_days[0])
+    t_day, t_trade, t_list = st.tabs(["Change a day", "Trade shifts", "All changes"])
+
+    with t_day:
+        day = st.selectbox("Day", needed_days, index=needed_days.index(upcoming), format_func=fmt,
+                           key="ed_day")
+        p = plans[day]
+        st.markdown(f"**{fmt(day)}** · needs {p.workers_needed} · "
+                    + ("changed by hand ✎" if p.edited else "suggested"))
+        for w in p.assigned:
+            c1, c2 = st.columns([4, 1])
+            why = conflict(w, day)
+            c1.markdown(f"• **{html.escape(w.name)}**" + (f"  ⚠️ {why}" if why else ""))
+            if c2.button("Remove", key=f"rm_{day}_{w.id}"):
+                save({day: [i for i in rosters[day] if i != w.id]})
+                st.rerun()
+        if p.shortfall:
+            st.warning(f"Short {p.shortfall} {'person' if p.shortfall == 1 else 'people'}.")
+        others = sorted((w for w in workers if w not in p.assigned),
+                        key=lambda w: (bool(conflict(w, day)), w.name.lower()))
+        c1, c2 = st.columns([4, 1])
+        add = c1.selectbox(
+            "Add someone", [None] + [w.id for w in others], key=f"add_{day}",
+            format_func=lambda i: "— pick a person —" if i is None else
+            by_id[i].name + (f"  (⚠️ {conflict(by_id[i], day)})" if conflict(by_id[i], day) else ""),
+        )
+        c2.write("")
+        c2.write("")
+        if c2.button("Add", disabled=add is None, key=f"addbtn_{day}"):
+            save({day: rosters[day] + [add]})
+            st.rerun()
+        if p.edited and st.button("Undo changes to this day (back to the suggestion)", key=f"undo_{day}"):
+            store.clear_override(day)
+            st.rerun()
+
+    with t_trade:
+        st.caption("Each person works the other's day. If someone is only covering, leave the "
+                   "last box as \"none, just covering\". A warning shows if the trade puts someone "
+                   "on a day they normally can't work, but you can still save it.")
+        on_roster = [w.id for w in workers if any(w.id in r for r in rosters.values())]
+        if not on_roster:
+            st.info("Nobody is on the roster yet.")
+        else:
+            a = st.selectbox("Person giving up a day", on_roster, format_func=lambda i: by_id[i].name,
+                             key="tr_a")
+            a_days = [d for d in needed_days if a in rosters[d]]
+            a_day = st.selectbox(f"{by_id[a].name}'s day", a_days, format_func=fmt,
+                                 index=next((i for i, d in enumerate(a_days) if d >= date.today()), 0),
+                                 key=f"tr_aday_{a}")
+            b = st.selectbox("Person taking that day", [w.id for w in workers if w.id != a],
+                             format_func=lambda i: by_id[i].name, key=f"tr_b_{a}")
+            b_days = [None] + [d for d in needed_days if b in rosters[d] and d != a_day]
+            b_day = st.selectbox(
+                f"{by_id[b].name}'s day that {by_id[a].name} works in return", b_days,
+                format_func=lambda d: "— none, just covering —" if d is None else fmt(d),
+                key=f"tr_bday_{a}_{b}",
+            )
+            warn = []
+            if conflict(by_id[b], a_day):
+                warn.append(f"{by_id[b].name} — {conflict(by_id[b], a_day)} on {fmt(a_day)}.")
+            if b_day and conflict(by_id[a], b_day):
+                warn.append(f"{by_id[a].name} — {conflict(by_id[a], b_day)} on {fmt(b_day)}.")
+            for w_ in warn:
+                st.warning(w_)
+            label = (f"Swap: {by_id[b].name} works {a_day:%b %d}, {by_id[a].name} works {b_day:%b %d}"
+                     if b_day else f"{by_id[b].name} covers {by_id[a].name} on {a_day:%b %d}")
+            if st.button(label, type="primary"):
+                try:
+                    save(trade(rosters, a, a_day, b, b_day))
+                    st.success("Trade saved.")
+                    st.rerun()
+                except ValueError as e:
+                    st.error(str(e))
+
+    with t_list:
+        edited = sorted(d for d in store.list_overrides() if d in plans)
+        if not edited:
+            st.info("No days have been changed by hand.")
+        else:
+            st.dataframe(pd.DataFrame({
+                "Date": [fmt(d) for d in edited],
+                "Working": [", ".join(w.name for w in plans[d].assigned) for d in edited],
+                "Short": [plans[d].shortfall for d in edited],
+            }), hide_index=True, width="stretch")
+            undo = st.multiselect("Undo changes on these days", edited, format_func=fmt)
+            if undo and st.button("Undo selected"):
+                for d in undo:
+                    store.clear_override(d)
+                st.rerun()
+
+
 def admin_departments() -> None:
     st.subheader("Fire departments")
     st.caption(
@@ -647,7 +774,10 @@ def page_admin() -> None:
     if st.sidebar.button("Log out of admin"):
         st.session_state["is_admin"] = False
         st.rerun()
-    t1, t2, t3, t4 = st.tabs(["Flight days", "Fire departments", "Workers", "Settings & backup"])
+    t0, t1, t2, t3, t4 = st.tabs(["✏️ Edit roster", "Flight days", "Fire departments", "Workers",
+                                  "Settings & backup"])
+    with t0:
+        admin_roster()
     with t1:
         admin_flight_days()
     with t2:

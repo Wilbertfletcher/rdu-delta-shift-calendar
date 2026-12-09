@@ -9,6 +9,9 @@ their fire-department shifts.
   (e.g. weekend-only) choose **Not on a fire shift** and pick the weekdays they work.
 - **The administrator** enters which days flights come in and need workers (and how
   many), and which days have no flights. They also set up each fire department's rotation.
+- **Trades and changes:** in **Admin → ✏️ Edit roster** the admin can remove or add
+  people on any flight day, or record a trade (two people swap days, or one covers the
+  other). Changed days are marked ✎ and nothing else on the roster moves.
 - **The calendar** shows each month with flight days, a suggested roster (people who are
   off fire duty, those who asked for the day first, then spread evenly) and any shortfall.
   The roster can be downloaded as CSV.

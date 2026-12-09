@@ -18,6 +18,7 @@ class DayPlan:
     preferred: list[Worker] = field(default_factory=list)   # available AND prefer this day
     on_fire_duty: list[Worker] = field(default_factory=list)
     assigned: list[Worker] = field(default_factory=list)
+    edited: bool = False   # roster set by hand (trade / removal) instead of suggested
 
     @property
     def needed(self) -> bool:
@@ -55,13 +56,17 @@ def plan_days(
     departments: list[Department],
     flight_days: dict[date, FlightDay],
     rest_day_after: bool = False,
+    overrides: dict[date, list[int]] | None = None,
 ) -> list[DayPlan]:
     """Availability for each day, plus a suggested roster for days that need workers.
 
     Suggestion order for each flight day: workers who prefer that day first,
     then whoever has been given the fewest Delta days so far in the period,
     then name — so the load is spread evenly and preferences are honoured first.
+    A day in ``overrides`` (worker ids, set by hand for trades) uses that roster as is.
     """
+    overrides = overrides or {}
+    by_id = {w.id: w for w in workers}
     depts = {d.id: d for d in departments}
     load: Counter[int] = Counter()
     plans = []
@@ -81,7 +86,44 @@ def plan_days(
                     plan.preferred.append(w)
         if plan.needed:
             ranked = sorted(plan.available, key=lambda w: (not prefers(w, day), load[w.id], w.name.lower()))
-            plan.assigned = ranked[: plan.workers_needed]
-            load.update(w.id for w in plan.assigned)
+            suggested = ranked[: plan.workers_needed]
+            # Spread days using the suggestion even on hand-edited days, so a trade
+            # changes only the days traded and never reshuffles later suggestions.
+            load.update(w.id for w in suggested)
+            if day in overrides:
+                plan.assigned = [by_id[i] for i in overrides[day] if i in by_id]
+                plan.edited = True
+            else:
+                plan.assigned = suggested
         plans.append(plan)
     return plans
+
+
+def trade(
+    rosters: dict[date, list[int]], a: int, a_day: date, b: int, b_day: date | None = None
+) -> dict[date, list[int]]:
+    """Rosters for the days that change when worker ``a`` trades with worker ``b``.
+
+    With ``b_day``: a swap — ``b`` works ``a_day`` and ``a`` works ``b_day``.
+    Without it: ``b`` simply covers ``a``'s day.
+    Raises ValueError if the trade doesn't make sense.
+    """
+    day_a = list(rosters.get(a_day, []))
+    if a not in day_a:
+        raise ValueError("The first person isn't on the roster that day.")
+    if a == b:
+        raise ValueError("Pick two different people.")
+    if b in day_a:
+        raise ValueError("The second person is already working that day.")
+    day_a[day_a.index(a)] = b
+    if b_day is None:
+        return {a_day: day_a}
+    if b_day == a_day:
+        raise ValueError("Pick two different days to swap.")
+    day_b = list(rosters.get(b_day, []))
+    if b not in day_b:
+        raise ValueError("The second person isn't on the roster on their day.")
+    if a in day_b:
+        raise ValueError("The first person is already working the second day.")
+    day_b[day_b.index(b)] = a
+    return {a_day: day_a, b_day: day_b}

@@ -165,7 +165,6 @@ SHEET_DAYS = {
     "Quante": "1-08 1-15 1-18 1-29 2-17 2-22 3-03 3-11 3-15 3-26",
     "Bryant": "1-06 1-13 1-18 1-25 2-01 2-12 3-01 3-08 3-22 3-31",
     "Walsh": "1-16 1-22 1-29 2-03 2-10 2-18 2-22 3-05 3-12 3-18 3-25 3-29",
-    "Cates": "1-03 1-10 1-17 1-24 1-30 2-06 2-13 2-20 2-28 3-07 3-14 3-21 3-27",
 }
 
 
@@ -193,3 +192,54 @@ def test_seed_loads_only_into_empty_database(tmp_path):
     s.delete_worker(s.list_workers()[0].id)
     assert not s.load_seed_if_empty(seed)  # never overwrites existing data
     assert len(s.list_workers()) == 13
+
+
+def test_seed_weekend_crew(tmp_path):
+    from collections import Counter
+    from pathlib import Path
+    s = Store(tmp_path / "s.db")
+    s.import_json((Path(__file__).resolve().parent.parent / "seed" / "seed.json").read_text())
+    fl = s.list_flight_days()
+    plans = plan_days(sorted(fl), s.list_workers(), s.list_departments(), fl)
+    sat = Counter(w.name for p in plans if p.needed and p.day.weekday() == 5 for w in p.assigned)
+    sun = Counter(w.name for p in plans if p.needed and p.day.weekday() == 6 for w in p.assigned)
+    assert set(sat) == {"Cates", "Kendili"}
+    assert set(sun) == {"Fletcher", "Hash"}
+
+
+def test_trade_swap_and_cover():
+    from rdu_delta.planner import trade
+    d1, d2 = date(2027, 1, 2), date(2027, 1, 3)
+    rosters = {d1: [1, 2], d2: [3, 4]}
+    assert trade(rosters, 1, d1, 3, d2) == {d1: [3, 2], d2: [1, 4]}   # Hash/Cates style swap
+    assert trade(rosters, 2, d1, 5) == {d1: [1, 5]}                    # 5 covers 2
+    for bad in [(1, d1, 2, None), (1, d1, 1, None), (3, d1, 4, None), (1, d1, 3, d1)]:
+        with pytest.raises(ValueError):
+            trade(rosters, *bad)
+
+
+def test_hand_edit_changes_only_that_day():
+    dept = Department(1, "Dept", "24/48", None, ANCHOR)
+    ws = [Worker(i, n, None, None) for i, n in enumerate(["Ann", "Bob", "Cy", "Dee"], 1)]
+    days = [ANCHOR + timedelta(days=i) for i in range(10)]
+    fl = {d: FlightDay(d, True, 1) for d in days}
+    before = {p.day: [w.name for w in p.assigned] for p in plan_days(days, ws, [dept], fl)}
+    after = {p.day: ([w.name for w in p.assigned], p.edited)
+             for p in plan_days(days, ws, [dept], fl, overrides={days[0]: [4]})}
+    assert after[days[0]] == (["Dee"], True)
+    assert all(after[d][0] == before[d] and not after[d][1] for d in days[1:])
+
+
+def test_override_storage(tmp_path):
+    s = Store(tmp_path / "o.db")
+    s.save_department(Department(None, "D", "24/48", None, ANCHOR))
+    s.save_worker(Worker(None, "Ann", None, None)); s.save_worker(Worker(None, "Bob", None, None))
+    ann, bob = (w.id for w in s.list_workers())
+    s.set_override(ANCHOR, [ann, bob, ann])
+    assert s.list_overrides() == {ANCHOR: [ann, bob]}
+    s2 = Store(tmp_path / "o2.db"); s2.import_json(s.export_json())
+    assert s2.list_overrides() == {ANCHOR: [ann, bob]}
+    s.delete_worker(ann)
+    assert s.list_overrides() == {ANCHOR: [bob]}
+    s.clear_override(ANCHOR)
+    assert s.list_overrides() == {}

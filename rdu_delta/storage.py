@@ -38,6 +38,10 @@ CREATE TABLE IF NOT EXISTS flight_days (
     workers_needed INTEGER NOT NULL DEFAULT 0,
     note TEXT NOT NULL DEFAULT ''
 );
+CREATE TABLE IF NOT EXISTS roster_overrides (
+    day TEXT PRIMARY KEY,
+    worker_ids TEXT NOT NULL DEFAULT '[]'   -- hand-set roster for this day (trades, removals)
+);
 CREATE TABLE IF NOT EXISTS settings (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -194,6 +198,10 @@ class Store:
     def delete_worker(self, worker_id: int) -> None:
         with self._conn() as c:
             c.execute("DELETE FROM workers WHERE id=?", (worker_id,))
+            # Take them off any hand-edited days too.
+            for r in c.execute("SELECT * FROM roster_overrides").fetchall():
+                ids = [i for i in json.loads(r["worker_ids"]) if i != worker_id]
+                c.execute("UPDATE roster_overrides SET worker_ids=? WHERE day=?", (json.dumps(ids), r["day"]))
 
     # ---- flight days -------------------------------------------------------
     def list_flight_days(self) -> dict[date, FlightDay]:
@@ -219,6 +227,25 @@ class Store:
     def delete_flight_days(self, days: list[date]) -> None:
         with self._conn() as c:
             c.executemany("DELETE FROM flight_days WHERE day=?", [(d.isoformat(),) for d in days])
+
+    # ---- hand-edited rosters (trades, removals) -----------------------------
+    def list_overrides(self) -> dict[date, list[int]]:
+        with self._conn() as c:
+            rows = c.execute("SELECT * FROM roster_overrides ORDER BY day").fetchall()
+        return {date.fromisoformat(r["day"]): json.loads(r["worker_ids"]) for r in rows}
+
+    def set_override(self, day: date, worker_ids: list[int]) -> None:
+        ids = list(dict.fromkeys(worker_ids))  # keep order, drop repeats
+        with self._conn() as c:
+            c.execute(
+                "INSERT INTO roster_overrides (day, worker_ids) VALUES (?, ?) "
+                "ON CONFLICT(day) DO UPDATE SET worker_ids=excluded.worker_ids",
+                (day.isoformat(), json.dumps(ids)),
+            )
+
+    def clear_override(self, day: date) -> None:
+        with self._conn() as c:
+            c.execute("DELETE FROM roster_overrides WHERE day=?", (day.isoformat(),))
 
     # ---- settings ----------------------------------------------------------
     def get_setting(self, key: str, default: str = "") -> str:
@@ -254,7 +281,7 @@ class Store:
         with self._conn() as c:
             data = {
                 t: [dict(r) for r in c.execute(f"SELECT * FROM {t}").fetchall()]
-                for t in ("departments", "workers", "flight_days", "settings")
+                for t in ("departments", "workers", "flight_days", "roster_overrides", "settings")
             }
         return json.dumps(data, indent=2)
 
@@ -262,9 +289,9 @@ class Store:
         """Replace all data with a backup produced by :meth:`export_json`."""
         data = json.loads(text)
         with self._conn() as c:
-            for t in ("workers", "flight_days", "settings", "departments"):
+            for t in ("roster_overrides", "workers", "flight_days", "settings", "departments"):
                 c.execute(f"DELETE FROM {t}")
-            for t in ("departments", "workers", "flight_days", "settings"):
+            for t in ("departments", "workers", "flight_days", "roster_overrides", "settings"):
                 allowed = {r["name"] for r in c.execute(f"PRAGMA table_info({t})")}
                 for row in data.get(t, []):
                     # Only known column names ever reach the SQL text.
