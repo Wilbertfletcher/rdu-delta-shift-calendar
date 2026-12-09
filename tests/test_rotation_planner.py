@@ -146,3 +146,14 @@ def test_5_6_workers_are_off_duty_on_their_printed_days(who, shift):
     for md in SHEET_DAYS[(who, shift)].split():
         m, d = map(int, md.split("-"))
         assert shift_on_duty(date(2027, m, d), p, date(2027, 1, 2)) != shift, (who, md)
+
+
+def test_seed_loads_only_into_empty_database(tmp_path):
+    from pathlib import Path
+    seed = Path(__file__).resolve().parent.parent / "seed" / "seed.json"
+    s = Store(tmp_path / "s.db")
+    assert s.load_seed_if_empty(seed)
+    assert len(s.list_workers()) == 14 and len(s.list_flight_days()) == 90
+    s.delete_worker(s.list_workers()[0].id)
+    assert not s.load_seed_if_empty(seed)  # never overwrites existing data
+    assert len(s.list_workers()) == 13

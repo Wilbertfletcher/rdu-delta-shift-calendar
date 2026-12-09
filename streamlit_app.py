@@ -9,6 +9,7 @@ import calendar
 import html
 import os
 from datetime import date, timedelta
+from pathlib import Path
 
 import pandas as pd
 import streamlit as st
@@ -30,9 +31,15 @@ WEEKDAYS = list(calendar.day_name)  # Monday first, matches date.weekday()
 SHORT_WEEKDAYS = [d[:3] for d in WEEKDAYS]
 
 
+SEED_FILE = Path(__file__).resolve().parent / "seed" / "seed.json"
+
+
 @st.cache_resource
 def get_store() -> Store:
-    return Store()
+    s = Store()
+    # Streamlit Cloud wipes the disk on restart; start again from the committed data.
+    s.load_seed_if_empty(SEED_FILE)
+    return s
 
 
 store = get_store()
@@ -434,10 +441,16 @@ def admin_settings() -> None:
     st.subheader("Backup & restore")
     st.caption(
         "On Streamlit Community Cloud the app's disk is wiped whenever the app restarts or "
-        "is redeployed. Download a backup after making changes, and restore it if data disappears."
+        "is redeployed. When that happens the app reloads the starting data in `seed/seed.json` "
+        "from GitHub, so changes made here since then are lost. Download a backup after making "
+        "changes, and restore it if they disappear."
     )
     st.download_button("Download backup (JSON)", store.export_json().encode(),
                        file_name=f"rdu_delta_backup_{date.today()}.json", mime="application/json")
+    if SEED_FILE.is_file() and st.button("Replace ALL data with the starting data from GitHub"):
+        store.import_json(SEED_FILE.read_text())
+        st.success("Starting data loaded.")
+        st.rerun()
     up = st.file_uploader("Restore from a backup", type="json")
     if up is not None and st.button("Replace ALL data with this backup", type="primary"):
         try:

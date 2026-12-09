@@ -234,6 +234,21 @@ class Store:
                 (key, value),
             )
 
+    def is_empty(self) -> bool:
+        with self._conn() as c:
+            return all(
+                c.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0] == 0
+                for t in ("departments", "workers", "flight_days")
+            )
+
+    def load_seed_if_empty(self, seed_path: str | Path) -> bool:
+        """Load starting data when the database is empty (e.g. after a cloud restart)."""
+        seed_path = Path(seed_path)
+        if not seed_path.is_file() or not self.is_empty():
+            return False
+        self.import_json(seed_path.read_text())
+        return True
+
     # ---- backup / restore --------------------------------------------------
     def export_json(self) -> str:
         with self._conn() as c:
