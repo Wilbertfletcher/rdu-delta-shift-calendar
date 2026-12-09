@@ -327,6 +327,39 @@ def page_calendar() -> None:
                    + (", ".join(p.day.strftime("%b %d") for p in mine) or "none"))
 
 
+# --------------------------------------------------------------------------- breakdown
+def page_breakdown() -> None:
+    st.title("📊 Shift breakdown")
+    departments = store.list_departments()
+    workers = store.list_workers()
+    flights = store.list_flight_days()
+    c1, c2 = st.columns([1, 2])
+    year = int(c1.number_input("Year", min_value=2000, max_value=2100,
+                               value=date.today().year, step=1, key="bd_year"))
+    who = c2.selectbox("Highlight a worker", ["Everyone"] + [w.name for w in workers], key="bd_who")
+    focus = next((w for w in workers if w.name == who), None)
+
+    year_days = [date(year, 1, 1) + timedelta(days=i)
+                 for i in range((date(year + 1, 1, 1) - date(year, 1, 1)).days)]
+    plans = {p.day: p for p in plan_days(year_days, workers, departments, flights, rest_day_after())}
+    if not any(p.needed for p in plans.values()):
+        st.info(f"No flight days that need workers have been entered for {year} yet.")
+        return
+    st.markdown(render_breakdown(year, plans, workers, focus), unsafe_allow_html=True)
+    st.caption(f"Delta days each person is on the suggested roster in {year}. "
+               "One roster listing = one shift.")
+
+    months = sorted({d.month for d, p in plans.items() if p.needed})
+    rows = []
+    for w in workers:
+        per = {calendar.month_abbr[m]: sum(1 for d, p in plans.items() if d.month == m and w in p.assigned)
+               for m in months}
+        rows.append({"Name": w.name, **per, "Total": sum(per.values())})
+    df = pd.DataFrame(rows).sort_values(["Total", "Name"], ascending=[False, True])
+    st.download_button("Download breakdown (CSV)", df.to_csv(index=False).encode(),
+                       file_name=f"rdu_delta_breakdown_{year}.csv", mime="text/csv")
+
+
 # --------------------------------------------------------------------------- worker sign-up
 def page_worker() -> None:
     st.title("👤 Worker sign-up")
@@ -625,6 +658,7 @@ def page_admin() -> None:
         admin_settings()
 
 
-PAGES = {"📅 Calendar": page_calendar, "👤 Worker sign-up": page_worker, "🔐 Admin": page_admin}
+PAGES = {"📅 Calendar": page_calendar, "📊 Shift breakdown": page_breakdown,
+         "👤 Worker sign-up": page_worker, "🔐 Admin": page_admin}
 st.sidebar.title("RDU Delta")
 PAGES[st.sidebar.radio("Go to", list(PAGES))]()
