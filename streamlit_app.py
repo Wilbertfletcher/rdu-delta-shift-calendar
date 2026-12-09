@@ -29,6 +29,9 @@ st.set_page_config(page_title="RDU Delta Shift Calendar", page_icon="✈️", la
 
 WEEKDAYS = list(calendar.day_name)  # Monday first, matches date.weekday()
 SHORT_WEEKDAYS = [d[:3] for d in WEEKDAYS]
+# Calendars start the week on Sunday, like the printed schedules.
+WEEK_START = calendar.SUNDAY
+HEADER_DAYS = SHORT_WEEKDAYS[WEEK_START:] + SHORT_WEEKDAYS[:WEEK_START]
 
 
 SEED_FILE = Path(__file__).resolve().parent / "seed" / "seed.json"
@@ -113,8 +116,8 @@ table.cal td.today {outline:3px solid #c8102e; outline-offset:-3px;}
 def render_calendar(year: int, month: int, plans: dict[date, DayPlan],
                     focus: Worker | None, focus_dept: Department | None) -> str:
     today = date.today()
-    rows = ["<table class='cal'><tr>" + "".join(f"<th>{d}</th>" for d in SHORT_WEEKDAYS) + "</tr>"]
-    for week in calendar.Calendar(firstweekday=0).monthdatescalendar(year, month):
+    rows = ["<table class='cal'><tr>" + "".join(f"<th>{d}</th>" for d in HEADER_DAYS) + "</tr>"]
+    for week in calendar.Calendar(firstweekday=WEEK_START).monthdatescalendar(year, month):
         cells = []
         for d in week:
             if d.month != month:
@@ -158,8 +161,8 @@ def render_year(year: int, plans: dict[date, DayPlan],
     out = ["<div class='yr'>"]
     for month in range(1, 13):
         rows = [f"<table class='mini'><caption>{calendar.month_name[month]}</caption><tr>"
-                + "".join(f"<th>{d[:2]}</th>" for d in SHORT_WEEKDAYS) + "</tr>"]
-        for week in calendar.Calendar(firstweekday=0).monthdatescalendar(year, month):
+                + "".join(f"<th>{d[:2]}</th>" for d in HEADER_DAYS) + "</tr>"]
+        for week in calendar.Calendar(firstweekday=WEEK_START).monthdatescalendar(year, month):
             cells = []
             for d in week:
                 if d.month != month:
