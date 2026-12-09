@@ -5,7 +5,8 @@ their fire-department shifts.
 
 - **Workers** enter their name, fire department, shift (A, B or C), the weekdays they
   prefer to work, and which upcoming flight days they want or can't work. Only flight
-  days when they are *off* fire duty are offered.
+  days when they are *off* fire duty are offered. Workers who aren't on a fire shift
+  (e.g. weekend-only) choose **Not on a fire shift** and pick the weekdays they work.
 - **The administrator** enters which days flights come in and need workers (and how
   many), and which days have no flights. They also set up each fire department's rotation.
 - **The calendar** shows each month with flight days, a suggested roster (people who are

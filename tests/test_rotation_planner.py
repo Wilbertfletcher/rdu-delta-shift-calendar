@@ -94,3 +94,55 @@ def test_store_roundtrip(tmp_path):
     assert s2.list_flight_days()[date(2026, 2, 3)].note == "DL123"
     with pytest.raises(ValueError):
         s2.delete_department(d.id)
+
+
+def test_weekend_only_worker_without_fire_shift():
+    dept = Department(1, "Dept", "24/48", None, ANCHOR)
+    sat, mon = date(2027, 1, 2), date(2027, 1, 4)
+    wk = Worker(1, "Hash", None, None, available_weekdays=[5, 6])
+    flights = {d: FlightDay(d, True, 1) for d in (sat, mon)}
+    by_day = {p.day: p for p in plan_days([sat, mon], [wk], [dept], flights)}
+    assert [w.name for w in by_day[sat].assigned] == ["Hash"]
+    assert by_day[mon].assigned == [] and by_day[mon].shortfall == 1
+
+
+def test_old_database_is_upgraded(tmp_path):
+    import sqlite3
+    path = tmp_path / "old.db"
+    c = sqlite3.connect(path)
+    c.executescript("""
+        CREATE TABLE departments (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL UNIQUE,
+            schedule TEXT NOT NULL, custom_pattern TEXT, anchor_date TEXT NOT NULL);
+        CREATE TABLE workers (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL UNIQUE,
+            department_id INTEGER NOT NULL REFERENCES departments(id),
+            shift TEXT NOT NULL CHECK (shift IN ('A','B','C')),
+            preferred_weekdays TEXT NOT NULL DEFAULT '[]', preferred_dates TEXT NOT NULL DEFAULT '[]',
+            unavailable_dates TEXT NOT NULL DEFAULT '[]', phone TEXT NOT NULL DEFAULT '',
+            notes TEXT NOT NULL DEFAULT '');
+        INSERT INTO departments VALUES (1, 'Old FD', '24/48', NULL, '2026-01-01');
+        INSERT INTO workers (name, department_id, shift) VALUES ('Ann', 1, 'B');
+    """)
+    c.commit(); c.close()
+    s = Store(path)
+    assert [(w.name, w.shift, w.available_weekdays) for w in s.list_workers()] == [("Ann", "B", [])]
+    s.save_worker(Worker(None, "Fletcher", None, None, available_weekdays=[6]))
+    assert {w.name: w.on_fire_shift for w in s.list_workers()} == {"Ann": True, "Fletcher": False}
+
+
+# Days each 5/6 worker appears on the printed Jan-Mar 2027 calendars.
+SHEET_DAYS = {
+    ("Reyes", "A"): "1-08 1-15 1-21 1-28 2-01 2-10 2-17 2-24 3-03 3-25 3-30",
+    ("Vonderhide", "A"): "1-01 1-14 1-21 2-04 2-08 2-19 2-24 3-01 3-12 3-18 3-30",
+    ("Kochies", "B"): "1-04 1-11 1-22 2-11 2-15 2-25 3-04 3-10 3-19 3-24 3-31",
+    ("Urbina", "B"): "1-06 1-28 2-04 2-11 2-15 2-25 3-04 3-10 3-17 3-24",
+    ("Killin", "C"): "1-07 1-11 1-20 1-27 2-03 2-12 2-26 3-08 3-17 3-26 3-29",
+    ("Smith", "C"): "1-04 1-13 1-20 1-27 2-05 2-19 3-06 3-11 3-15 3-22",
+}
+
+
+@pytest.mark.parametrize("who,shift", list(SHEET_DAYS))
+def test_5_6_workers_are_off_duty_on_their_printed_days(who, shift):
+    p = SCHEDULE_PATTERNS["24/24 (5/6)"]
+    for md in SHEET_DAYS[(who, shift)].split():
+        m, d = map(int, md.split("-"))
+        assert shift_on_duty(date(2027, m, d), p, date(2027, 1, 2)) != shift, (who, md)

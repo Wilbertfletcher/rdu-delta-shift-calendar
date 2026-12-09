@@ -13,7 +13,7 @@ from datetime import date, timedelta
 import pandas as pd
 import streamlit as st
 
-from rdu_delta.planner import DayPlan, plan_days, worker_on_fire_duty
+from rdu_delta.planner import DayPlan, plan_days, worker_on_fire_duty, works_that_weekday
 from rdu_delta.rotation import (
     SCHEDULE_DESCRIPTIONS,
     SCHEDULE_PATTERNS,
@@ -182,7 +182,7 @@ def page_calendar() -> None:
         file_name=f"rdu_delta_roster_{int(year)}_{int(month):02d}.csv", mime="text/csv",
     )
 
-    if focus and focus_dept:
+    if focus:
         mine = [p for p in plans.values() if focus in p.assigned]
         st.success(f"{focus.name}: suggested for {len(mine)} Delta day(s) this month — "
                    + (", ".join(p.day.strftime("%b %d") for p in mine) or "none"))
@@ -192,10 +192,6 @@ def page_calendar() -> None:
 def page_worker() -> None:
     st.title("👤 Worker sign-up")
     departments = store.list_departments()
-    if not departments:
-        st.warning("No fire departments have been set up yet. Ask the administrator to add "
-                   "your department on the Admin page first.")
-        return
     workers = store.list_workers()
     flights = store.list_flight_days()
 
@@ -205,32 +201,47 @@ def page_worker() -> None:
     k = f"w{existing.id if existing else 'new'}"  # fresh widget state per worker
 
     name = st.text_input("Your name", value=existing.name if existing else "", key=f"{k}_name")
-    dept_ids = [d.id for d in departments]
     dept_names = {d.id: d.name for d in departments}
+    dept_ids: list[int | None] = [d.id for d in departments] + [None]
+    current = existing.department_id if existing else (dept_ids[0] if departments else None)
     dept_id = st.selectbox(
         "Fire department", dept_ids,
-        index=dept_ids.index(existing.department_id) if existing and existing.department_id in dept_ids else 0,
-        format_func=lambda i: dept_names[i], key=f"{k}_dept",
+        index=dept_ids.index(current) if current in dept_ids else 0,
+        format_func=lambda i: dept_names[i] if i is not None else "Not on a fire shift",
+        key=f"{k}_dept",
+        help="Don't see your department? Ask the administrator to add it.",
     )
-    dept = next(d for d in departments if d.id == dept_id)
-    st.caption(f"Schedule: **{dept.schedule}** — {SCHEDULE_DESCRIPTIONS.get(dept.schedule, '')}")
-    shift = st.radio("Your fire-department shift", SHIFTS, horizontal=True,
-                     index=SHIFTS.index(existing.shift) if existing else 0, key=f"{k}_shift")
+    dept = next((d for d in departments if d.id == dept_id), None)
+    if dept:
+        st.caption(f"Schedule: **{dept.schedule}** — {SCHEDULE_DESCRIPTIONS.get(dept.schedule, '')}")
+        shift = st.radio("Your fire-department shift", SHIFTS, horizontal=True,
+                         index=SHIFTS.index(existing.shift) if existing and existing.shift else 0,
+                         key=f"{k}_shift")
+    else:
+        shift = None
+        st.caption("No fire shift — you'll be scheduled only on the days you pick below.")
 
+    only_days = st.multiselect(
+        "Days of the week you're AVAILABLE (leave empty if any day)",
+        range(7), default=existing.available_weekdays if existing else [],
+        format_func=lambda i: WEEKDAYS[i], key=f"{k}_av",
+        help="E.g. Saturday and Sunday for weekend-only. You won't be scheduled on other days.",
+    )
     weekdays = st.multiselect(
         "Days of the week you prefer to work at Delta",
         range(7), default=existing.preferred_weekdays if existing else [],
         format_func=lambda i: WEEKDAYS[i], key=f"{k}_wd",
     )
 
-    # Specific flight days this worker could actually work (they are off fire duty).
-    probe = Worker(None, name, dept_id, shift)
+    # Specific flight days this worker could actually work.
+    probe = Worker(None, name, dept_id, shift, available_weekdays=list(only_days))
     horizon = date.today() + timedelta(days=180)
     upcoming = [d for d, f in flights.items() if f.needed and date.today() <= d <= horizon]
-    open_days = [d for d in upcoming if not worker_on_fire_duty(probe, dept, d, rest_day_after())]
+    open_days = [d for d in upcoming if works_that_weekday(probe, d)
+                 and not worker_on_fire_duty(probe, dept, d, rest_day_after())]
     prev_pref = [d for d in (existing.preferred_dates if existing else []) if d in open_days]
     prev_block = [d for d in (existing.unavailable_dates if existing else []) if d in open_days]
-    st.markdown(f"**Upcoming flight days you're off fire duty** ({len(open_days)} in the next 6 months)")
+    st.markdown(f"**Upcoming flight days you can work** ({len(open_days)} in the next 6 months)")
     if not open_days:
         st.caption("None entered yet — check back after the administrator adds flight days.")
     pref_dates = st.multiselect("Flight days I'd like to work", open_days, default=prev_pref,
@@ -256,10 +267,13 @@ def page_worker() -> None:
             store.save_worker(Worker(
                 existing.id if existing else None, name, dept_id, shift, list(weekdays),
                 old_pref + list(pref_dates), old_block + list(block_dates), phone, notes,
+                list(only_days),
             ))
             st.success(f"Saved, {name.strip()}!")
             st.rerun()
 
+    if dept is None:
+        return
     # Preview of this worker's next fire-department duty days.
     pattern = pattern_for(dept.schedule, dept.custom_pattern)
     nxt = [date.today() + timedelta(days=i) for i in range(21)]
@@ -388,8 +402,11 @@ def admin_workers() -> None:
         return
     st.dataframe(pd.DataFrame({
         "Name": [w.name for w in workers],
-        "Department": [depts.get(w.department_id, "?") for w in workers],
-        "Shift": [w.shift for w in workers],
+        "Department": [depts.get(w.department_id, "?") if w.on_fire_shift else "No fire shift"
+                       for w in workers],
+        "Shift": [w.shift or "—" for w in workers],
+        "Only works": [", ".join(SHORT_WEEKDAYS[i] for i in w.available_weekdays) or "Any day"
+                       for w in workers],
         "Preferred weekdays": [", ".join(SHORT_WEEKDAYS[i] for i in w.preferred_weekdays) for w in workers],
         "Preferred dates": [", ".join(d.strftime("%m/%d") for d in w.preferred_dates if d >= date.today())
                             for w in workers],

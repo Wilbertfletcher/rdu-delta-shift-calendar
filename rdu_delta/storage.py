@@ -23,13 +23,14 @@ CREATE TABLE IF NOT EXISTS departments (
 CREATE TABLE IF NOT EXISTS workers (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL UNIQUE COLLATE NOCASE,
-    department_id INTEGER NOT NULL REFERENCES departments(id),
-    shift TEXT NOT NULL CHECK (shift IN ('A', 'B', 'C')),
+    department_id INTEGER REFERENCES departments(id),   -- NULL = not on a fire shift
+    shift TEXT CHECK (shift IN ('A', 'B', 'C')),
     preferred_weekdays TEXT NOT NULL DEFAULT '[]',
     preferred_dates TEXT NOT NULL DEFAULT '[]',
     unavailable_dates TEXT NOT NULL DEFAULT '[]',
     phone TEXT NOT NULL DEFAULT '',
-    notes TEXT NOT NULL DEFAULT ''
+    notes TEXT NOT NULL DEFAULT '',
+    available_weekdays TEXT NOT NULL DEFAULT '[]'      -- empty = any day
 );
 CREATE TABLE IF NOT EXISTS flight_days (
     day TEXT PRIMARY KEY,
@@ -57,13 +58,18 @@ class Department:
 class Worker:
     id: int | None
     name: str
-    department_id: int
-    shift: str
+    department_id: int | None   # None = not on a fire shift (e.g. weekend-only)
+    shift: str | None
     preferred_weekdays: list[int] = field(default_factory=list)  # 0 = Monday
     preferred_dates: list[date] = field(default_factory=list)
     unavailable_dates: list[date] = field(default_factory=list)
     phone: str = ""
     notes: str = ""
+    available_weekdays: list[int] = field(default_factory=list)  # only these days; empty = any
+
+    @property
+    def on_fire_shift(self) -> bool:
+        return self.department_id is not None
 
 
 @dataclass
@@ -88,6 +94,19 @@ class Store:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with self._conn() as c:
             c.executescript(SCHEMA)
+            self._migrate(c)
+
+    @staticmethod
+    def _migrate(c: sqlite3.Connection) -> None:
+        """Upgrade a database made before workers could be off-shift / day-limited."""
+        cols = {r["name"] for r in c.execute("PRAGMA table_info(workers)")}
+        if "available_weekdays" in cols:
+            return
+        old_cols = ", ".join(sorted(cols))
+        c.execute("ALTER TABLE workers RENAME TO workers_old")
+        c.executescript(SCHEMA)  # recreates workers with the new columns/constraints
+        c.execute(f"INSERT INTO workers ({old_cols}) SELECT {old_cols} FROM workers_old")
+        c.execute("DROP TABLE workers_old")
 
     @contextmanager
     def _conn(self):
@@ -143,28 +162,32 @@ class Store:
                 _dates_from_json(r["preferred_dates"]),
                 _dates_from_json(r["unavailable_dates"]),
                 r["phone"], r["notes"],
+                json.loads(r["available_weekdays"] or "[]"),
             )
             for r in rows
         ]
 
     def save_worker(self, w: Worker) -> None:
+        dept, shift = (w.department_id, w.shift) if w.department_id is not None else (None, None)
         values = (
-            w.name.strip(), w.department_id, w.shift,
+            w.name.strip(), dept, shift,
             json.dumps(sorted(set(w.preferred_weekdays))),
             _dates_to_json(w.preferred_dates), _dates_to_json(w.unavailable_dates),
-            w.phone.strip(), w.notes.strip(),
+            w.phone.strip(), w.notes.strip(), json.dumps(sorted(set(w.available_weekdays))),
         )
         with self._conn() as c:
             if w.id is None:
                 c.execute(
                     "INSERT INTO workers (name, department_id, shift, preferred_weekdays, "
-                    "preferred_dates, unavailable_dates, phone, notes) VALUES (?,?,?,?,?,?,?,?)",
+                    "preferred_dates, unavailable_dates, phone, notes, available_weekdays) "
+                    "VALUES (?,?,?,?,?,?,?,?,?)",
                     values,
                 )
             else:
                 c.execute(
                     "UPDATE workers SET name=?, department_id=?, shift=?, preferred_weekdays=?, "
-                    "preferred_dates=?, unavailable_dates=?, phone=?, notes=? WHERE id=?",
+                    "preferred_dates=?, unavailable_dates=?, phone=?, notes=?, available_weekdays=? "
+                    "WHERE id=?",
                     (*values, w.id),
                 )
 

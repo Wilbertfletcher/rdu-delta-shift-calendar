@@ -36,9 +36,15 @@ def prefers(worker: Worker, day: date) -> bool:
     return day in worker.preferred_dates or day.weekday() in worker.preferred_weekdays
 
 
+def works_that_weekday(worker: Worker, day: date) -> bool:
+    return not worker.available_weekdays or day.weekday() in worker.available_weekdays
+
+
 def worker_on_fire_duty(
-    worker: Worker, dept: Department, day: date, rest_day_after: bool = False
+    worker: Worker, dept: Department | None, day: date, rest_day_after: bool = False
 ) -> bool:
+    if dept is None or not worker.on_fire_shift:
+        return False
     pattern = pattern_for(dept.schedule, dept.custom_pattern)
     return is_on_duty(day, worker.shift, pattern, dept.anchor_date, rest_day_after)
 
@@ -63,7 +69,9 @@ def plan_days(
         plan = DayPlan(day, flight_days.get(day))
         for w in workers:
             dept = depts.get(w.department_id)
-            if dept is None:
+            if w.on_fire_shift and dept is None:
+                continue  # department was deleted
+            if not works_that_weekday(w, day):
                 continue
             if worker_on_fire_duty(w, dept, day, rest_day_after):
                 plan.on_fire_duty.append(w)
