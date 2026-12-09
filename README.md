@@ -1,2 +1,72 @@
-# rdu-delta-shift-calendar
-Streamlit app for scheduling firefighters at RDU Delta. Workers enter their fire department, A/B/C shift and preferred days. Admins mark which days flights need workers. The calendar shows who is off fire duty on each flight day (24/48, 48/96 or 24/24 5/6 rotations) and suggests a roster.
+# RDU Delta Shift Calendar
+
+A Streamlit app for scheduling firefighters to work Delta flight days at RDU around
+their fire-department shifts.
+
+- **Workers** enter their name, fire department, shift (A, B or C), the weekdays they
+  prefer to work, and which upcoming flight days they want or can't work. Only flight
+  days when they are *off* fire duty are offered.
+- **The administrator** enters which days flights come in and need workers (and how
+  many), and which days have no flights. They also set up each fire department's rotation.
+- **The calendar** shows each month with flight days, a suggested roster (people who are
+  off fire duty, those who asked for the day first, then spread evenly) and any shortfall.
+  The roster can be downloaded as CSV.
+
+## Fire-department rotations
+
+There are always three platoons: A, B and C. Each department picks one rotation:
+
+| Schedule      | Pattern                                             | Cycle  |
+|---------------|-----------------------------------------------------|--------|
+| 24/48         | 24 on, 48 off — `ABC`                               | 3 days |
+| 48/96         | 48 on, 96 off — `AABBCC`                            | 6 days |
+| 24/24 (5/6)   | 24 on/24 off/24 on/24 off/24 on, 96 off — `ABABCBCAC` | 9 days |
+| Custom        | any string of A/B/C, one letter per day            | any    |
+
+Each department also has an **anchor date**: a day on which A shift starts the cycle.
+The admin page shows a 14-day preview so you can check it against the real department
+calendar. If your department's 24/24 (5/6) rotation differs from the one above, choose
+*Custom* and type the pattern.
+
+An optional setting treats the day after a fire shift as unavailable too (a 24-hour
+shift ends the next morning).
+
+## Run locally
+
+```bash
+pip install -r requirements.txt
+cp .streamlit/secrets.toml.example .streamlit/secrets.toml   # then set ADMIN_PASSWORD
+streamlit run streamlit_app.py
+```
+
+Tests: `pip install pytest && python -m pytest`
+
+## Deploy on Streamlit Community Cloud
+
+1. Push this repo to GitHub.
+2. Go to <https://share.streamlit.io>, click **Create app**, pick this repo, branch
+   `main`, main file `streamlit_app.py`.
+3. Under **Advanced settings → Secrets**, add:
+   ```toml
+   ADMIN_PASSWORD = "something-strong"
+   ```
+4. Deploy.
+
+### Important: data persistence
+
+The app stores data in SQLite (`data/rdu_delta.db`, or the path in `RDU_DB_PATH`).
+Streamlit Community Cloud **wipes the app's disk whenever the app restarts, sleeps or
+is redeployed**. Use **Admin → Settings & backup** to download a JSON backup after
+changes and restore it if data disappears. For permanent storage, point the app at a
+hosted database (e.g. Supabase or Google Sheets). `rdu_delta/storage.py` is the only
+file that would need to change.
+
+## Project layout
+
+```
+streamlit_app.py        # UI: Calendar, Worker sign-up, Admin
+rdu_delta/rotation.py   # A/B/C rotation patterns and duty-day math
+rdu_delta/planner.py    # availability + suggested roster
+rdu_delta/storage.py    # SQLite storage, backup/restore
+tests/                  # pytest
+```

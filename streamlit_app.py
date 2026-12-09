@@ -1,0 +1,468 @@
+"""RDU Delta Shift Calendar — Streamlit entry point.
+
+Run locally:  streamlit run streamlit_app.py
+"""
+
+from __future__ import annotations
+
+import calendar
+import html
+import os
+from datetime import date, timedelta
+
+import pandas as pd
+import streamlit as st
+
+from rdu_delta.planner import DayPlan, plan_days, worker_on_fire_duty
+from rdu_delta.rotation import (
+    SCHEDULE_DESCRIPTIONS,
+    SCHEDULE_PATTERNS,
+    SHIFTS,
+    pattern_for,
+    shift_on_duty,
+    validate_pattern,
+)
+from rdu_delta.storage import Department, FlightDay, Store, Worker
+
+st.set_page_config(page_title="RDU Delta Shift Calendar", page_icon="✈️", layout="wide")
+
+WEEKDAYS = list(calendar.day_name)  # Monday first, matches date.weekday()
+SHORT_WEEKDAYS = [d[:3] for d in WEEKDAYS]
+
+
+@st.cache_resource
+def get_store() -> Store:
+    return Store()
+
+
+store = get_store()
+
+
+def admin_password() -> str | None:
+    try:
+        if "ADMIN_PASSWORD" in st.secrets:
+            return str(st.secrets["ADMIN_PASSWORD"])
+    except Exception:  # no secrets.toml at all
+        pass
+    return os.environ.get("ADMIN_PASSWORD")
+
+
+def rest_day_after() -> bool:
+    return store.get_setting("rest_day_after", "0") == "1"
+
+
+def month_days(year: int, month: int) -> list[date]:
+    n = calendar.monthrange(year, month)[1]
+    return [date(year, month, d) for d in range(1, n + 1)]
+
+
+def fmt(d: date) -> str:
+    return d.strftime("%a %b %d, %Y")
+
+
+# --------------------------------------------------------------------------- styles
+st.markdown(
+    """
+<style>
+table.cal {width:100%; border-collapse:collapse; table-layout:fixed;}
+table.cal th {background:#1f3a5f; color:#fff; padding:6px; font-size:0.9rem;}
+table.cal td {vertical-align:top; border:1px solid #c9d3df; height:120px; padding:4px;
+              font-size:0.78rem; overflow:hidden;}
+table.cal td.other {background:#f4f6f8;}
+table.cal td.need {background:#fff4e0;}
+table.cal td.full {background:#e5f5e8;}
+table.cal td.none {background:#eef1f5; color:#7a8594;}
+table.cal td.today {outline:3px solid #c8102e; outline-offset:-3px;}
+.cal .num {font-weight:700; font-size:0.95rem;}
+.cal .badge {display:inline-block; border-radius:8px; padding:0 6px; margin:1px 0;
+             font-size:0.72rem; font-weight:600;}
+.cal .b-need {background:#c8102e; color:#fff;}
+.cal .b-ok {background:#2e7d32; color:#fff;}
+.cal .b-none {background:#7a8594; color:#fff;}
+.cal .b-fd {background:#1f3a5f; color:#fff;}
+.cal .name {display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.cal .pref {font-weight:700;}
+.cal .short {color:#c8102e; font-weight:700;}
+</style>
+""",
+    unsafe_allow_html=True,
+)
+
+
+# --------------------------------------------------------------------------- calendar
+def render_calendar(year: int, month: int, plans: dict[date, DayPlan],
+                    focus: Worker | None, focus_dept: Department | None) -> str:
+    today = date.today()
+    rows = ["<table class='cal'><tr>" + "".join(f"<th>{d}</th>" for d in SHORT_WEEKDAYS) + "</tr>"]
+    for week in calendar.Calendar(firstweekday=0).monthdatescalendar(year, month):
+        cells = []
+        for d in week:
+            if d.month != month:
+                cells.append(f"<td class='other'><span class='num'>{d.day}</span></td>")
+                continue
+            p = plans[d]
+            cls, body = [], [f"<span class='num'>{d.day}</span><br>"]
+            if p.flight is None:
+                pass
+            elif p.needed:
+                cls.append("full" if p.shortfall == 0 else "need")
+                label = f"✈ Need {p.workers_needed}"
+                body.append(f"<span class='badge {'b-ok' if p.shortfall == 0 else 'b-need'}'>{label}</span><br>")
+            else:
+                cls.append("none")
+                body.append("<span class='badge b-none'>No flights</span><br>")
+            if focus and focus_dept:
+                if worker_on_fire_duty(focus, focus_dept, d, rest_day_after()):
+                    body.append(f"<span class='badge b-fd'>🚒 {focus.shift} shift</span><br>")
+            if p.flight and p.flight.note:
+                body.append(f"<span class='name'><i>{html.escape(p.flight.note)}</i></span>")
+            if p.needed:
+                for w in p.assigned:
+                    star = "★ " if w in p.preferred else ""
+                    me = " style='color:#c8102e'" if focus and w.id == focus.id else ""
+                    body.append(f"<span class='name{' pref' if star else ''}'{me}>{star}{html.escape(w.name)}</span>")
+                if p.shortfall:
+                    body.append(f"<span class='name short'>Short {p.shortfall}</span>")
+            if d == today:
+                cls.append("today")
+            cells.append(f"<td class='{' '.join(cls)}'>{''.join(body)}</td>")
+        rows.append("<tr>" + "".join(cells) + "</tr>")
+    rows.append("</table>")
+    return "".join(rows)
+
+
+def page_calendar() -> None:
+    st.title("✈️ RDU Delta Shift Calendar")
+    departments = store.list_departments()
+    workers = store.list_workers()
+    flights = store.list_flight_days()
+    depts = {d.id: d for d in departments}
+
+    today = date.today()
+    c1, c2, c3 = st.columns([1, 1, 2])
+    year = c1.number_input("Year", min_value=2000, max_value=2100, value=today.year, step=1)
+    month = c2.selectbox("Month", range(1, 13), index=today.month - 1,
+                         format_func=lambda m: calendar.month_name[m])
+    names = ["Everyone"] + [w.name for w in workers]
+    who = c3.selectbox("Highlight a worker (shows their fire-department duty days)", names)
+    focus = next((w for w in workers if w.name == who), None)
+    focus_dept = depts.get(focus.department_id) if focus else None
+
+    days = month_days(int(year), int(month))
+    plans = {p.day: p for p in plan_days(days, workers, departments, flights, rest_day_after())}
+
+    st.markdown(render_calendar(int(year), int(month), plans, focus, focus_dept), unsafe_allow_html=True)
+    st.caption(
+        "Orange = flights need workers (still short) · Green = fully staffed · Grey = no flights · "
+        "★ = worker asked for this day · 🚒 = highlighted worker is on fire-department duty. "
+        "Names are the suggested roster: people off fire duty, preferred days first, "
+        "then spread evenly."
+    )
+
+    needed = [p for p in plans.values() if p.needed]
+    if not needed:
+        st.info("No flight days that need workers have been entered for this month yet.")
+        return
+    st.subheader("Roster for flight days")
+    table = pd.DataFrame(
+        {
+            "Date": [fmt(p.day) for p in needed],
+            "Needed": [p.workers_needed for p in needed],
+            "Suggested workers": [", ".join(w.name for w in p.assigned) for p in needed],
+            "Short": [p.shortfall for p in needed],
+            "Others available": [
+                ", ".join(w.name for w in p.available if w not in p.assigned) for p in needed
+            ],
+            "Note": [p.flight.note for p in needed],
+        }
+    )
+    st.dataframe(table, hide_index=True, width="stretch")
+    st.download_button(
+        "Download roster (CSV)", table.to_csv(index=False).encode(),
+        file_name=f"rdu_delta_roster_{int(year)}_{int(month):02d}.csv", mime="text/csv",
+    )
+
+    if focus and focus_dept:
+        mine = [p for p in plans.values() if focus in p.assigned]
+        st.success(f"{focus.name}: suggested for {len(mine)} Delta day(s) this month — "
+                   + (", ".join(p.day.strftime("%b %d") for p in mine) or "none"))
+
+
+# --------------------------------------------------------------------------- worker sign-up
+def page_worker() -> None:
+    st.title("👤 Worker sign-up")
+    departments = store.list_departments()
+    if not departments:
+        st.warning("No fire departments have been set up yet. Ask the administrator to add "
+                   "your department on the Admin page first.")
+        return
+    workers = store.list_workers()
+    flights = store.list_flight_days()
+
+    choice = st.selectbox("Update an existing entry, or add yourself",
+                          ["➕ I'm new"] + [w.name for w in workers])
+    existing = next((w for w in workers if w.name == choice), None)
+    k = f"w{existing.id if existing else 'new'}"  # fresh widget state per worker
+
+    name = st.text_input("Your name", value=existing.name if existing else "", key=f"{k}_name")
+    dept_ids = [d.id for d in departments]
+    dept_names = {d.id: d.name for d in departments}
+    dept_id = st.selectbox(
+        "Fire department", dept_ids,
+        index=dept_ids.index(existing.department_id) if existing and existing.department_id in dept_ids else 0,
+        format_func=lambda i: dept_names[i], key=f"{k}_dept",
+    )
+    dept = next(d for d in departments if d.id == dept_id)
+    st.caption(f"Schedule: **{dept.schedule}** — {SCHEDULE_DESCRIPTIONS.get(dept.schedule, '')}")
+    shift = st.radio("Your fire-department shift", SHIFTS, horizontal=True,
+                     index=SHIFTS.index(existing.shift) if existing else 0, key=f"{k}_shift")
+
+    weekdays = st.multiselect(
+        "Days of the week you prefer to work at Delta",
+        range(7), default=existing.preferred_weekdays if existing else [],
+        format_func=lambda i: WEEKDAYS[i], key=f"{k}_wd",
+    )
+
+    # Specific flight days this worker could actually work (they are off fire duty).
+    probe = Worker(None, name, dept_id, shift)
+    horizon = date.today() + timedelta(days=180)
+    upcoming = [d for d, f in flights.items() if f.needed and date.today() <= d <= horizon]
+    open_days = [d for d in upcoming if not worker_on_fire_duty(probe, dept, d, rest_day_after())]
+    prev_pref = [d for d in (existing.preferred_dates if existing else []) if d in open_days]
+    prev_block = [d for d in (existing.unavailable_dates if existing else []) if d in open_days]
+    st.markdown(f"**Upcoming flight days you're off fire duty** ({len(open_days)} in the next 6 months)")
+    if not open_days:
+        st.caption("None entered yet — check back after the administrator adds flight days.")
+    pref_dates = st.multiselect("Flight days I'd like to work", open_days, default=prev_pref,
+                                format_func=fmt, key=f"{k}_pd")
+    block_dates = st.multiselect("Flight days I can NOT work", open_days, default=prev_block,
+                                 format_func=fmt, key=f"{k}_bd")
+    phone = st.text_input("Phone (optional)", value=existing.phone if existing else "", key=f"{k}_ph")
+    notes = st.text_area("Notes for the scheduler (optional)",
+                         value=existing.notes if existing else "", key=f"{k}_nt")
+
+    clash = set(pref_dates) & set(block_dates)
+    if st.button("Save", type="primary"):
+        if not name.strip():
+            st.error("Please enter your name.")
+        elif clash:
+            st.error("A day can't be both preferred and unavailable: " + ", ".join(fmt(d) for d in sorted(clash)))
+        elif any(w.name.lower() == name.strip().lower() and (not existing or w.id != existing.id) for w in workers):
+            st.error("That name is already signed up — pick it from the list above to update it.")
+        else:
+            # Keep past-dated choices; replace only the window shown on screen.
+            old_pref = [d for d in (existing.preferred_dates if existing else []) if d not in open_days]
+            old_block = [d for d in (existing.unavailable_dates if existing else []) if d not in open_days]
+            store.save_worker(Worker(
+                existing.id if existing else None, name, dept_id, shift, list(weekdays),
+                old_pref + list(pref_dates), old_block + list(block_dates), phone, notes,
+            ))
+            st.success(f"Saved, {name.strip()}!")
+            st.rerun()
+
+    # Preview of this worker's next fire-department duty days.
+    pattern = pattern_for(dept.schedule, dept.custom_pattern)
+    nxt = [date.today() + timedelta(days=i) for i in range(21)]
+    st.markdown("**Your next 3 weeks** (🚒 = fire duty)")
+    st.markdown(
+        " ".join(
+            f"`{d.strftime('%a %m/%d')}{' 🚒' if shift_on_duty(d, pattern, dept.anchor_date) == shift else ''}`"
+            for d in nxt
+        )
+    )
+
+
+# --------------------------------------------------------------------------- admin
+def admin_flight_days() -> None:
+    st.subheader("Flight days")
+    st.caption("Mark which days flights come in and need workers, and which days they don't.")
+    with st.form("flights"):
+        c1, c2 = st.columns(2)
+        start = c1.date_input("From", value=date.today())
+        end = c2.date_input("To (same as From for a single day)", value=date.today())
+        only = st.multiselect("Only these weekdays (leave empty for every day in the range)",
+                              range(7), format_func=lambda i: WEEKDAYS[i])
+        status = st.radio("Status", ["Flights — workers needed", "No flights — no workers needed"],
+                          horizontal=True)
+        c3, c4 = st.columns([1, 3])
+        count = c3.number_input("Workers needed", min_value=1, max_value=50, value=2)
+        note = c4.text_input("Note (e.g. flight number, report time)")
+        if st.form_submit_button("Save days", type="primary"):
+            if end < start:
+                st.error("'To' is before 'From'.")
+            else:
+                needed = status.startswith("Flights")
+                days, d = [], start
+                while d <= end:
+                    if not only or d.weekday() in only:
+                        days.append(FlightDay(d, needed, int(count), note))
+                    d += timedelta(days=1)
+                store.save_flight_days(days)
+                st.success(f"Saved {len(days)} day(s).")
+
+    flights = store.list_flight_days()
+    if not flights:
+        return
+    show_past = st.checkbox("Show past days")
+    rows = [f for d, f in sorted(flights.items()) if show_past or d >= date.today()]
+    df = pd.DataFrame({
+        "Date": [f.day for f in rows],
+        "Weekday": [WEEKDAYS[f.day.weekday()] for f in rows],
+        "Status": ["Workers needed" if f.needed else "No flights" for f in rows],
+        "Workers needed": [f.workers_needed for f in rows],
+        "Note": [f.note for f in rows],
+    })
+    st.dataframe(df, hide_index=True, width="stretch")
+    remove = st.multiselect("Remove days", [f.day for f in rows], format_func=fmt)
+    if remove and st.button("Remove selected days"):
+        store.delete_flight_days(remove)
+        st.rerun()
+
+
+def admin_departments() -> None:
+    st.subheader("Fire departments")
+    st.caption(
+        "Each department has a rotation (24/48, 48/96, 24/24 on the 5/6, or custom) and an "
+        "anchor date: a day when **A shift starts** the rotation. Check the 14-day preview "
+        "against your real department calendar."
+    )
+    departments = store.list_departments()
+    options = ["➕ New department"] + [d.name for d in departments]
+    choice = st.selectbox("Department", options)
+    existing = next((d for d in departments if d.name == choice), None)
+    k = f"d{existing.id if existing else 'new'}"
+    schedules = list(SCHEDULE_PATTERNS) + ["Custom"]
+
+    name = st.text_input("Department name", value=existing.name if existing else "", key=f"{k}_n")
+    schedule = st.selectbox("Schedule", schedules,
+                            index=schedules.index(existing.schedule) if existing else 0, key=f"{k}_s")
+    st.caption(SCHEDULE_DESCRIPTIONS[schedule])
+    custom = None
+    if schedule == "Custom":
+        custom = st.text_input("Pattern (one letter per day, one full cycle)",
+                               value=(existing.custom_pattern or "") if existing else "ABC", key=f"{k}_p")
+    anchor = st.date_input("Anchor date — a day A shift begins the cycle",
+                           value=existing.anchor_date if existing else date.today(), key=f"{k}_a")
+
+    try:
+        pattern = pattern_for(schedule, custom)
+        ok = True
+    except ValueError as e:
+        st.error(str(e))
+        ok = False
+    if ok:
+        prev = [date.today() + timedelta(days=i) for i in range(14)]
+        st.dataframe(pd.DataFrame(
+            {d.strftime("%a %m/%d"): [shift_on_duty(d, pattern, anchor)] for d in prev},
+            index=["On duty"],
+        ), width="stretch")
+
+    c1, c2 = st.columns(2)
+    if c1.button("Save department", type="primary", disabled=not ok):
+        if not name.strip():
+            st.error("Enter a department name.")
+        elif any(d.name.lower() == name.strip().lower() and (not existing or d.id != existing.id)
+                 for d in departments):
+            st.error("A department with that name already exists.")
+        else:
+            store.save_department(Department(
+                existing.id if existing else None, name, schedule,
+                validate_pattern(custom) if schedule == "Custom" else None, anchor,
+            ))
+            st.success("Saved.")
+            st.rerun()
+    if existing and c2.button("Delete department"):
+        try:
+            store.delete_department(existing.id)
+            st.rerun()
+        except ValueError as e:
+            st.error(str(e))
+
+
+def admin_workers() -> None:
+    st.subheader("Workers")
+    workers = store.list_workers()
+    depts = {d.id: d.name for d in store.list_departments()}
+    if not workers:
+        st.info("No workers have signed up yet.")
+        return
+    st.dataframe(pd.DataFrame({
+        "Name": [w.name for w in workers],
+        "Department": [depts.get(w.department_id, "?") for w in workers],
+        "Shift": [w.shift for w in workers],
+        "Preferred weekdays": [", ".join(SHORT_WEEKDAYS[i] for i in w.preferred_weekdays) for w in workers],
+        "Preferred dates": [", ".join(d.strftime("%m/%d") for d in w.preferred_dates if d >= date.today())
+                            for w in workers],
+        "Can't work": [", ".join(d.strftime("%m/%d") for d in w.unavailable_dates if d >= date.today())
+                       for w in workers],
+        "Phone": [w.phone for w in workers],
+        "Notes": [w.notes for w in workers],
+    }), hide_index=True, width="stretch")
+    gone = st.selectbox("Remove a worker", ["—"] + [w.name for w in workers])
+    if gone != "—" and st.button(f"Remove {gone}"):
+        store.delete_worker(next(w.id for w in workers if w.name == gone))
+        st.rerun()
+
+
+def admin_settings() -> None:
+    st.subheader("Settings")
+    rest = st.toggle(
+        "Treat the day after a fire shift as unavailable (24-hour shifts end the next morning)",
+        value=rest_day_after(),
+    )
+    if rest != rest_day_after():
+        store.set_setting("rest_day_after", "1" if rest else "0")
+        st.rerun()
+
+    st.subheader("Backup & restore")
+    st.caption(
+        "On Streamlit Community Cloud the app's disk is wiped whenever the app restarts or "
+        "is redeployed. Download a backup after making changes, and restore it if data disappears."
+    )
+    st.download_button("Download backup (JSON)", store.export_json().encode(),
+                       file_name=f"rdu_delta_backup_{date.today()}.json", mime="application/json")
+    up = st.file_uploader("Restore from a backup", type="json")
+    if up is not None and st.button("Replace ALL data with this backup", type="primary"):
+        try:
+            store.import_json(up.getvalue().decode())
+            st.success("Restored.")
+            st.rerun()
+        except Exception as e:  # malformed file
+            st.error(f"Could not restore: {e}")
+
+
+def page_admin() -> None:
+    st.title("🔐 Administrator")
+    expected = admin_password()
+    if not expected:
+        st.error(
+            "No admin password is configured. Set `ADMIN_PASSWORD` in Streamlit secrets "
+            "(app Settings → Secrets on Streamlit Cloud, or `.streamlit/secrets.toml` locally)."
+        )
+        return
+    if not st.session_state.get("is_admin"):
+        pw = st.text_input("Admin password", type="password")
+        if st.button("Log in"):
+            if pw == expected:
+                st.session_state["is_admin"] = True
+                st.rerun()
+            else:
+                st.error("Wrong password.")
+        return
+    if st.sidebar.button("Log out of admin"):
+        st.session_state["is_admin"] = False
+        st.rerun()
+    t1, t2, t3, t4 = st.tabs(["Flight days", "Fire departments", "Workers", "Settings & backup"])
+    with t1:
+        admin_flight_days()
+    with t2:
+        admin_departments()
+    with t3:
+        admin_workers()
+    with t4:
+        admin_settings()
+
+
+PAGES = {"📅 Calendar": page_calendar, "👤 Worker sign-up": page_worker, "🔐 Admin": page_admin}
+st.sidebar.title("RDU Delta")
+PAGES[st.sidebar.radio("Go to", list(PAGES))]()
