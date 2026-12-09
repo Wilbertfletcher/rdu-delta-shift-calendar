@@ -17,16 +17,17 @@ SCHEDULE_PATTERNS: dict[str, str] = {
     "24/48": "ABC",
     # 48 on / 96 off: two days on, four days off.
     "48/96": "AABBCC",
-    # 24 on / 24 off / 24 on / 24 off / 24 on / 96 off (9-day cycle, "Kelly"-style).
-    "24/24 (5/6)": "ABABCBCAC",
+    # 5/6: five 24-hour shifts worked every other day (24 on / 24 off), then 6 days
+    # off. Each platoon: on days 0,2,4,6,8 of a 15-day cycle; the three platoons
+    # interleave so exactly one is on duty every day.
+    "24/24 (5/6)": "ABABACACACBCBCB",
 }
 
 SCHEDULE_DESCRIPTIONS: dict[str, str] = {
     "24/48": "24 hours on, 48 hours off (3-day cycle).",
     "48/96": "48 hours on, 96 hours off (6-day cycle).",
     "24/24 (5/6)": (
-        "24 on / 24 off / 24 on / 24 off / 24 on, then 4 days (96 h) off "
-        "(9-day cycle). If your department runs it differently, use a Custom pattern."
+        "5 shifts of 24 on / 24 off, then 6 straight days off (15-day cycle)."
     ),
     "Custom": "Type one letter (A, B or C) per day for one full cycle.",
 }

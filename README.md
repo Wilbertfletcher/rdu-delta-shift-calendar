@@ -20,13 +20,13 @@ There are always three platoons: A, B and C. Each department picks one rotation:
 |---------------|-----------------------------------------------------|--------|
 | 24/48         | 24 on, 48 off — `ABC`                               | 3 days |
 | 48/96         | 48 on, 96 off — `AABBCC`                            | 6 days |
-| 24/24 (5/6)   | 24 on/24 off/24 on/24 off/24 on, 96 off — `ABABCBCAC` | 9 days |
+| 24/24 (5/6)   | 5 shifts of 24 on/24 off, then 6 days off — `ABABACACACBCBCB` | 15 days |
 | Custom        | any string of A/B/C, one letter per day            | any    |
 
 Each department also has an **anchor date**: a day on which A shift starts the cycle.
 The admin page shows a 14-day preview so you can check it against the real department
-calendar. If your department's 24/24 (5/6) rotation differs from the one above, choose
-*Custom* and type the pattern.
+calendar. If a department's rotation differs from these, choose *Custom* and type the
+pattern.
 
 An optional setting treats the day after a fire shift as unavailable too (a 24-hour
 shift ends the next morning).

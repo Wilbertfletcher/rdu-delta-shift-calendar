@@ -31,14 +31,20 @@ def test_48_96():
     assert [(d - ANCHOR).days for d in a_days] == [0, 1, 6, 7]
 
 
-def test_24_24_five_six_pattern_is_on_off_on_off_on_then_four_off():
+def test_24_24_five_six_is_five_alternate_shifts_then_six_days_off():
     p = SCHEDULE_PATTERNS["24/24 (5/6)"]
+    assert len(p) == 15
     for s in "ABC":
-        days = duty_days(s, p, ANCHOR, ANCHOR, ANCHOR + timedelta(days=60))
+        days = duty_days(s, p, ANCHOR, ANCHOR, ANCHOR + timedelta(days=90))
         gaps = [(b - a).days for a, b in zip(days, days[1:])]
-        # Gaps cycle through 2, 2, 5 (on/off/on/off/on, then 96 h off).
-        assert sorted(set(gaps)) == [2, 5]
-        assert all(gaps[i:i + 3].count(5) <= 1 for i in range(len(gaps)))
+        # Gap 2 = 24 on / 24 off; gap 7 = 6 straight days off between shifts.
+        assert sorted(set(gaps)) == [2, 7]
+        # Every complete run between two 6-day breaks is exactly 5 shifts.
+        breaks = [i for i, g in enumerate(gaps) if g == 7]
+        assert len(breaks) >= 2
+        assert all(b - a == 5 for a, b in zip(breaks, breaks[1:]))
+    a_days = duty_days("A", p, ANCHOR, ANCHOR, ANCHOR + timedelta(days=16))
+    assert [(d - ANCHOR).days for d in a_days] == [0, 2, 4, 6, 8, 15]
 
 
 def test_rest_day_after():
