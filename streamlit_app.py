@@ -23,6 +23,7 @@ from rdu_delta.rotation import (
     shift_on_duty,
     validate_pattern,
 )
+from rdu_delta.remote import GitHubFile, SyncStatus, attach
 from rdu_delta.storage import Department, FlightDay, Store, Worker
 
 st.set_page_config(page_title="RDU Delta Shift Calendar", page_icon="✈️", layout="wide")
@@ -37,15 +38,31 @@ HEADER_DAYS = SHORT_WEEKDAYS[WEEK_START:] + SHORT_WEEKDAYS[:WEEK_START]
 SEED_FILE = Path(__file__).resolve().parent / "seed" / "seed.json"
 
 
+def secret(name: str) -> str:
+    try:
+        if name in st.secrets:
+            return str(st.secrets[name])
+    except Exception:  # no secrets file at all
+        pass
+    return os.environ.get(name, "")
+
+
 @st.cache_resource
-def get_store() -> Store:
+def get_store() -> tuple[Store, SyncStatus | None]:
     s = Store()
-    # Streamlit Cloud wipes the disk on restart; start again from the committed data.
+    repo, token = secret("DATA_REPO"), secret("DATA_TOKEN")
+    if repo and token:
+        # Permanent storage: load the saved copy and save every change back to it.
+        remote = GitHubFile(repo, token, secret("DATA_PATH") or "data.json",
+                            secret("DATA_BRANCH") or "main")
+        return s, attach(s, remote, SEED_FILE)
+    # No permanent storage: Streamlit Cloud wipes the disk on restart, so start
+    # again from the committed starting data.
     s.load_seed_if_empty(SEED_FILE)
-    return s
+    return s, None
 
 
-store = get_store()
+store, sync = get_store()
 
 
 def admin_password() -> str | None:
@@ -730,12 +747,22 @@ def admin_settings() -> None:
         store.set_setting("rest_day_after", "1" if rest else "0")
         st.rerun()
 
+    st.subheader("Data storage")
+    if sync is None:
+        st.warning(
+            "Permanent storage is **not set up**: changes are lost whenever the app restarts. "
+            "Follow \"Keep data permanently\" in the README to fix this."
+        )
+    elif sync.error:
+        st.error(sync.error)
+    else:
+        when = sync.last_saved.strftime("%b %d at %I:%M %p") if sync.last_saved else "not yet this session"
+        st.success(f"Saving every change to the private GitHub repo **{sync.where}**. Last saved: {when}.")
+
     st.subheader("Backup & restore")
     st.caption(
-        "On Streamlit Community Cloud the app's disk is wiped whenever the app restarts or "
-        "is redeployed. When that happens the app reloads the starting data in `seed/seed.json` "
-        "from GitHub, so changes made here since then are lost. Download a backup after making "
-        "changes, and restore it if they disappear."
+        "A backup is a single file with everything in the app. With permanent storage set up "
+        "you don't need it day to day, but it's handy before big changes."
     )
     st.download_button("Download backup (JSON)", store.export_json().encode(),
                        file_name=f"rdu_delta_backup_{date.today()}.json", mime="application/json")
@@ -787,6 +814,9 @@ def page_admin() -> None:
     with t4:
         admin_settings()
 
+
+if sync is not None and sync.error and st.session_state.get("is_admin"):
+    st.sidebar.error("⚠️ Data is not being saved. See Admin → Settings & backup.")
 
 PAGES = {"📅 Calendar": page_calendar, "📊 Shift breakdown": page_breakdown,
          "👤 Worker sign-up": page_worker, "🔐 Admin": page_admin}

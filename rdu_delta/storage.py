@@ -96,6 +96,7 @@ class Store:
     def __init__(self, path: str | Path | None = None):
         self.path = Path(path or os.environ.get("RDU_DB_PATH") or DEFAULT_DB_PATH)
         self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.on_change = None  # called after any change is committed (e.g. to save remotely)
         with self._conn() as c:
             c.executescript(SCHEMA)
             self._migrate(c)
@@ -120,8 +121,11 @@ class Store:
         try:
             yield conn
             conn.commit()
+            changed = conn.total_changes > 0
         finally:
             conn.close()
+        if changed and self.on_change:
+            self.on_change()
 
     # ---- departments -------------------------------------------------------
     def list_departments(self) -> list[Department]:

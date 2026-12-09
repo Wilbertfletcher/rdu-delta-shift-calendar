@@ -57,14 +57,38 @@ Tests: `pip install pytest && python -m pytest`
    ```
 4. Deploy.
 
-### Important: data persistence
+### Keep data permanently
 
-The app stores data in SQLite (`data/rdu_delta.db`, or the path in `RDU_DB_PATH`).
-Streamlit Community Cloud **wipes the app's disk whenever the app restarts, sleeps or
-is redeployed**. Use **Admin → Settings & backup** to download a JSON backup after
-changes and restore it if data disappears. For permanent storage, point the app at a
-hosted database (e.g. Supabase or Google Sheets). `rdu_delta/storage.py` is the only
-file that would need to change.
+Streamlit Community Cloud wipes the app's disk whenever the app restarts. To keep
+everything, the app saves its data to a file in a **separate private GitHub repo** after
+every change, and loads it back when it starts. Each change is a commit, so the repo's
+history is also a full undo log.
+
+1. **Make a private repo for the data.** On GitHub: **New repository**, name it
+   `rdu-delta-data`, choose **Private**, tick **Add a README file**, **Create repository**.
+2. **Make a token that can only touch that repo.** GitHub → your picture → **Settings** →
+   **Developer settings** → **Personal access tokens** → **Fine-grained tokens** →
+   **Generate new token**:
+   - Name: `rdu-delta-app`; Expiration: up to a year (put a reminder in your calendar).
+   - Repository access: **Only select repositories** → `rdu-delta-data`.
+   - Permissions → Repository permissions → **Contents: Read and write**.
+   - **Generate token** and copy it (it starts with `github_pat_`; you only see it once).
+3. **Give it to the app.** On share.streamlit.io: your app's **⋮** → **Settings** →
+   **Secrets**, and add under the admin password:
+   ```toml
+   DATA_REPO = "your-github-name/rdu-delta-data"
+   DATA_TOKEN = "github_pat_..."
+   ```
+   **Save**. The app restarts.
+4. **Check it.** Admin → Settings & backup should say *Saving every change to the private
+   GitHub repo …*, and `data.json` appears in the data repo.
+
+The first start saves the starting data (`seed/seed.json`) to the data repo; after that the
+data repo is what the app loads. If the token expires or is wrong, the app keeps working
+but shows a red **not being saved** warning to admins and does not overwrite the saved
+copy. Make a new token and update `DATA_TOKEN`.
+
+Never put the token in this (public) repo.
 
 ## Project layout
 
