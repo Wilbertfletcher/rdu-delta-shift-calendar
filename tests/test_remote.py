@@ -53,7 +53,7 @@ def test_first_start_saves_starting_data_then_every_change(tmp_path):
     s = Store(tmp_path / "a.db")
     status = attach(s, remote(gh), SEED)
     assert status.saving and not status.error and gh.commits == 1
-    assert len(json.loads(gh.content)["workers"]) == 14
+    assert len(json.loads(gh.content)["workers"]) == 15
     s.save_worker(Worker(None, "New Person", None, None))
     assert gh.commits == 2 and "New Person" in gh.content
     s.list_workers()  # reads don't save
@@ -67,7 +67,7 @@ def test_restart_loads_saved_data_not_seed(tmp_path):
     s1.delete_worker(s1.list_workers()[0].id)
     s2 = Store(tmp_path / "fresh.db")   # simulates Streamlit wiping the disk
     status = attach(s2, remote(gh), SEED)
-    assert status.loaded_from_remote and len(s2.list_workers()) == 13
+    assert status.loaded_from_remote and len(s2.list_workers()) == 14
 
 
 def test_stale_version_is_retried(tmp_path):
@@ -88,4 +88,4 @@ def test_unreadable_storage_never_overwrites(tmp_path):
     assert not status.saving and "NOT being saved" in status.error
     s.save_worker(Worker(None, "Someone", None, None))
     assert gh.content == '{"departments": []}' and gh.commits == 0
-    assert len(s.list_workers()) == 15   # app still works from the starting data
+    assert len(s.list_workers()) == 16   # app still works from the starting data

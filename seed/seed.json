@@ -190,9 +190,2079 @@
       "phone": "",
       "notes": "Fire department and shift not entered yet",
       "available_weekdays": "[]"
+    },
+    {
+      "id": 15,
+      "name": "Venegas",
+      "department_id": null,
+      "shift": null,
+      "preferred_weekdays": "[]",
+      "preferred_dates": "[]",
+      "unavailable_dates": "[]",
+      "phone": "",
+      "notes": "Fire department and shift not entered yet (only on the 2026 sheets)",
+      "available_weekdays": "[]"
     }
   ],
   "flight_days": [
+    {
+      "day": "2026-01-01",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": "New Year's Day"
+    },
+    {
+      "day": "2026-01-02",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-01-03",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-01-04",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-01-05",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-01-07",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-01-08",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-01-09",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-01-10",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-01-11",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-01-12",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-01-14",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-01-15",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-01-16",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-01-17",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-01-18",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-01-19",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": "MLK Day"
+    },
+    {
+      "day": "2026-01-21",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-01-22",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-01-23",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-01-24",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-01-25",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-01-26",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-01-28",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-01-29",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-01-30",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-01-31",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-02-01",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-02-02",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-02-04",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-02-05",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-02-06",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-02-07",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-02-08",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-02-09",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-02-11",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-02-12",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-02-13",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-02-14",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-02-15",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-02-16",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-02-18",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-02-19",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-02-20",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-02-21",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-02-22",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-02-23",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-02-25",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-02-26",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-02-27",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-02-28",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-03-01",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-03-02",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-03-04",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-03-05",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-03-06",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-03-07",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-03-08",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-03-09",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-03-11",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-03-12",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-03-13",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-03-14",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-03-15",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-03-16",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-03-18",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-03-19",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-03-20",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-03-21",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-03-22",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-03-23",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-03-25",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-03-26",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-03-27",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-03-28",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-03-29",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-03-30",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-03-31",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-04-01",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-04-02",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-04-03",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": "Good Friday"
+    },
+    {
+      "day": "2026-04-04",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-04-05",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-04-06",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-04-08",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-04-09",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-04-10",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-04-11",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-04-12",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-04-13",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-04-15",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-04-16",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-04-17",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-04-18",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-04-19",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-04-20",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-04-22",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-04-23",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-04-24",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-04-25",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-04-26",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-04-27",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-04-29",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-04-30",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-05-01",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-05-02",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-05-03",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-05-04",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-05-05",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-05-06",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-05-07",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-05-08",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-05-09",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-05-10",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-05-11",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-05-12",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-05-13",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-05-14",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-05-15",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-05-16",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-05-17",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-05-18",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-05-19",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-05-20",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-05-21",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-05-22",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-05-23",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-05-24",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-05-25",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": "Memorial Day"
+    },
+    {
+      "day": "2026-05-26",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-05-27",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-05-28",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-05-29",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-05-30",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-05-31",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-06-01",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-06-02",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-06-03",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-06-04",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-06-05",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-06-06",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-06-07",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-06-08",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-06-09",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-06-10",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-06-11",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-06-12",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-06-13",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-06-14",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-06-15",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-06-16",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-06-17",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-06-18",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-06-19",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": "Juneteenth"
+    },
+    {
+      "day": "2026-06-20",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-06-21",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-06-22",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-06-23",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-06-24",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-06-25",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-06-26",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-06-27",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-06-28",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-06-29",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-06-30",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-07-01",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-07-02",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-07-03",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": "Independence Day (observed)"
+    },
+    {
+      "day": "2026-07-04",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-07-05",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-07-06",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-07-07",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-07-08",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-07-09",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-07-10",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-07-11",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-07-12",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-07-13",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-07-14",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-07-15",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-07-16",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-07-17",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-07-18",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-07-19",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-07-20",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-07-21",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-07-22",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-07-23",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-07-24",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-07-25",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-07-26",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-07-27",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-07-28",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-07-29",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-07-30",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-07-31",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-08-01",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-08-02",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-08-03",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-08-04",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-08-05",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-08-06",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-08-07",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-08-08",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-08-09",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-08-10",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-08-11",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-08-12",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-08-13",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-08-14",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-08-15",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-08-16",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-08-17",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-08-18",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-08-19",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-08-20",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-08-21",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-08-22",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-08-23",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-08-24",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-08-25",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-08-26",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-08-27",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-08-28",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-08-29",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-08-30",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-08-31",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-09-01",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-09-02",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-09-03",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-09-04",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-09-05",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-09-06",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-09-07",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": "Labor Day"
+    },
+    {
+      "day": "2026-09-08",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-09-09",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-09-10",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-09-11",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-09-12",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-09-13",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-09-14",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-09-15",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-09-16",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-09-17",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-09-18",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-09-19",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-09-20",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-09-21",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-09-22",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-09-23",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-09-24",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-09-25",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-09-26",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-09-27",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-09-28",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-09-29",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-09-30",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-10-01",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-10-02",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-10-03",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-10-04",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-10-05",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-10-06",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-10-07",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-10-08",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-10-09",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-10-10",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-10-11",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-10-12",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-10-13",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-10-14",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-10-15",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-10-16",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-10-17",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-10-18",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-10-19",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-10-20",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-10-21",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-10-22",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-10-23",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-10-24",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-10-25",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-10-26",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-10-27",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-10-28",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-10-29",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-10-30",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-10-31",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-11-01",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-11-02",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-11-04",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-11-05",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-11-06",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-11-07",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-11-08",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-11-09",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-11-11",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": "Veterans Day"
+    },
+    {
+      "day": "2026-11-12",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-11-13",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-11-14",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-11-15",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-11-16",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-11-18",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-11-19",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-11-20",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-11-21",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-11-22",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-11-23",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-11-25",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-11-26",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": "Thanksgiving"
+    },
+    {
+      "day": "2026-11-27",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": "Day after Thanksgiving"
+    },
+    {
+      "day": "2026-11-28",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-11-29",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-11-30",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-12-02",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-12-03",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-12-04",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-12-05",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-12-06",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-12-07",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-12-09",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-12-10",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-12-11",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-12-12",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-12-13",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-12-14",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-12-15",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-12-16",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-12-17",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-12-18",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-12-19",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-12-20",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-12-21",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-12-22",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-12-23",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-12-24",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": "Christmas Eve"
+    },
+    {
+      "day": "2026-12-25",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": "Christmas Day"
+    },
+    {
+      "day": "2026-12-26",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-12-27",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-12-28",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": "Holiday"
+    },
+    {
+      "day": "2026-12-29",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-12-30",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
+    {
+      "day": "2026-12-31",
+      "needed": 1,
+      "workers_needed": 2,
+      "note": ""
+    },
     {
       "day": "2027-01-01",
       "needed": 1,
@@ -734,6 +2804,1379 @@
       "note": ""
     }
   ],
-  "roster_overrides": [],
+  "roster_overrides": [
+    {
+      "day": "2026-01-01",
+      "worker_ids": "[7, 2]"
+    },
+    {
+      "day": "2026-01-02",
+      "worker_ids": "[8, 15]"
+    },
+    {
+      "day": "2026-01-03",
+      "worker_ids": "[13, 3]"
+    },
+    {
+      "day": "2026-01-04",
+      "worker_ids": "[12, 11]"
+    },
+    {
+      "day": "2026-01-05",
+      "worker_ids": "[6, 15]"
+    },
+    {
+      "day": "2026-01-07",
+      "worker_ids": "[5, 14]"
+    },
+    {
+      "day": "2026-01-08",
+      "worker_ids": "[1, 3]"
+    },
+    {
+      "day": "2026-01-09",
+      "worker_ids": "[4, 9]"
+    },
+    {
+      "day": "2026-01-10",
+      "worker_ids": "[13, 7]"
+    },
+    {
+      "day": "2026-01-11",
+      "worker_ids": "[12, 11]"
+    },
+    {
+      "day": "2026-01-12",
+      "worker_ids": "[1, 2]"
+    },
+    {
+      "day": "2026-01-14",
+      "worker_ids": "[6, 15]"
+    },
+    {
+      "day": "2026-01-15",
+      "worker_ids": "[10, 4]"
+    },
+    {
+      "day": "2026-01-16",
+      "worker_ids": "[8, 14]"
+    },
+    {
+      "day": "2026-01-17",
+      "worker_ids": "[13, 7]"
+    },
+    {
+      "day": "2026-01-18",
+      "worker_ids": "[12, 15]"
+    },
+    {
+      "day": "2026-01-19",
+      "worker_ids": "[2, 7]"
+    },
+    {
+      "day": "2026-01-21",
+      "worker_ids": "[8, 9]"
+    },
+    {
+      "day": "2026-01-22",
+      "worker_ids": "[10, 4]"
+    },
+    {
+      "day": "2026-01-23",
+      "worker_ids": "[6, 14]"
+    },
+    {
+      "day": "2026-01-24",
+      "worker_ids": "[13, 3]"
+    },
+    {
+      "day": "2026-01-25",
+      "worker_ids": "[12, 11]"
+    },
+    {
+      "day": "2026-01-26",
+      "worker_ids": "[15, 14]"
+    },
+    {
+      "day": "2026-01-28",
+      "worker_ids": "[8, 1]"
+    },
+    {
+      "day": "2026-01-29",
+      "worker_ids": "[15, 5]"
+    },
+    {
+      "day": "2026-01-30",
+      "worker_ids": "[9, 7]"
+    },
+    {
+      "day": "2026-01-31",
+      "worker_ids": "[13, 3]"
+    },
+    {
+      "day": "2026-02-01",
+      "worker_ids": "[12, 11]"
+    },
+    {
+      "day": "2026-02-02",
+      "worker_ids": "[9, 10]"
+    },
+    {
+      "day": "2026-02-04",
+      "worker_ids": "[8, 14]"
+    },
+    {
+      "day": "2026-02-05",
+      "worker_ids": "[5, 4]"
+    },
+    {
+      "day": "2026-02-06",
+      "worker_ids": "[6, 1]"
+    },
+    {
+      "day": "2026-02-07",
+      "worker_ids": "[13, 3]"
+    },
+    {
+      "day": "2026-02-08",
+      "worker_ids": "[3, 11]"
+    },
+    {
+      "day": "2026-02-09",
+      "worker_ids": "[9, 10]"
+    },
+    {
+      "day": "2026-02-11",
+      "worker_ids": "[8, 2]"
+    },
+    {
+      "day": "2026-02-12",
+      "worker_ids": "[5, 4]"
+    },
+    {
+      "day": "2026-02-13",
+      "worker_ids": "[7, 1]"
+    },
+    {
+      "day": "2026-02-14",
+      "worker_ids": "[13, 12]"
+    },
+    {
+      "day": "2026-02-15",
+      "worker_ids": "[6, 11]"
+    },
+    {
+      "day": "2026-02-16",
+      "worker_ids": "[10, 14]"
+    },
+    {
+      "day": "2026-02-18",
+      "worker_ids": "[2, 7]"
+    },
+    {
+      "day": "2026-02-19",
+      "worker_ids": "[5, 4]"
+    },
+    {
+      "day": "2026-02-20",
+      "worker_ids": "[9, 8]"
+    },
+    {
+      "day": "2026-02-21",
+      "worker_ids": "[11, 15]"
+    },
+    {
+      "day": "2026-02-22",
+      "worker_ids": "[12, 3]"
+    },
+    {
+      "day": "2026-02-23",
+      "worker_ids": "[10, 6]"
+    },
+    {
+      "day": "2026-02-25",
+      "worker_ids": "[4, 2]"
+    },
+    {
+      "day": "2026-02-26",
+      "worker_ids": "[9, 1]"
+    },
+    {
+      "day": "2026-02-27",
+      "worker_ids": "[8, 7]"
+    },
+    {
+      "day": "2026-02-28",
+      "worker_ids": "[13, 12]"
+    },
+    {
+      "day": "2026-03-01",
+      "worker_ids": "[3, 11]"
+    },
+    {
+      "day": "2026-03-02",
+      "worker_ids": "[15, 14]"
+    },
+    {
+      "day": "2026-03-04",
+      "worker_ids": "[8, 5]"
+    },
+    {
+      "day": "2026-03-05",
+      "worker_ids": "[2, 7]"
+    },
+    {
+      "day": "2026-03-06",
+      "worker_ids": "[9, 1]"
+    },
+    {
+      "day": "2026-03-07",
+      "worker_ids": "[13, 3]"
+    },
+    {
+      "day": "2026-03-08",
+      "worker_ids": "[12, 11]"
+    },
+    {
+      "day": "2026-03-09",
+      "worker_ids": "[10, 6]"
+    },
+    {
+      "day": "2026-03-11",
+      "worker_ids": "[8, 5]"
+    },
+    {
+      "day": "2026-03-12",
+      "worker_ids": "[9, 2]"
+    },
+    {
+      "day": "2026-03-13",
+      "worker_ids": "[4, 14]"
+    },
+    {
+      "day": "2026-03-14",
+      "worker_ids": "[13, 3]"
+    },
+    {
+      "day": "2026-03-15",
+      "worker_ids": "[12, 11]"
+    },
+    {
+      "day": "2026-03-16",
+      "worker_ids": "[2, 14]"
+    },
+    {
+      "day": "2026-03-18",
+      "worker_ids": "[6, 5]"
+    },
+    {
+      "day": "2026-03-19",
+      "worker_ids": "[4, 1]"
+    },
+    {
+      "day": "2026-03-20",
+      "worker_ids": "[10, 15]"
+    },
+    {
+      "day": "2026-03-21",
+      "worker_ids": "[3, 7]"
+    },
+    {
+      "day": "2026-03-22",
+      "worker_ids": "[9, 12]"
+    },
+    {
+      "day": "2026-03-23",
+      "worker_ids": "[2, 1]"
+    },
+    {
+      "day": "2026-03-25",
+      "worker_ids": "[8, 7]"
+    },
+    {
+      "day": "2026-03-26",
+      "worker_ids": "[10, 5]"
+    },
+    {
+      "day": "2026-03-27",
+      "worker_ids": "[6, 4]"
+    },
+    {
+      "day": "2026-03-28",
+      "worker_ids": "[13, 15]"
+    },
+    {
+      "day": "2026-03-29",
+      "worker_ids": "[9, 11]"
+    },
+    {
+      "day": "2026-03-30",
+      "worker_ids": "[1, 14]"
+    },
+    {
+      "day": "2026-03-31",
+      "worker_ids": "[10, 5]"
+    },
+    {
+      "day": "2026-04-01",
+      "worker_ids": "[7, 14]"
+    },
+    {
+      "day": "2026-04-02",
+      "worker_ids": "[8, 4]"
+    },
+    {
+      "day": "2026-04-03",
+      "worker_ids": "[15, 2]"
+    },
+    {
+      "day": "2026-04-04",
+      "worker_ids": "[13, 3]"
+    },
+    {
+      "day": "2026-04-05",
+      "worker_ids": "[12, 11]"
+    },
+    {
+      "day": "2026-04-06",
+      "worker_ids": "[10, 2]"
+    },
+    {
+      "day": "2026-04-08",
+      "worker_ids": "[7, 14]"
+    },
+    {
+      "day": "2026-04-09",
+      "worker_ids": "[5, 8]"
+    },
+    {
+      "day": "2026-04-10",
+      "worker_ids": "[9, 1]"
+    },
+    {
+      "day": "2026-04-11",
+      "worker_ids": "[13, 3]"
+    },
+    {
+      "day": "2026-04-12",
+      "worker_ids": "[3, 12]"
+    },
+    {
+      "day": "2026-04-13",
+      "worker_ids": "[10, 2]"
+    },
+    {
+      "day": "2026-04-15",
+      "worker_ids": "[15, 5]"
+    },
+    {
+      "day": "2026-04-16",
+      "worker_ids": "[9, 4]"
+    },
+    {
+      "day": "2026-04-17",
+      "worker_ids": "[6, 7]"
+    },
+    {
+      "day": "2026-04-18",
+      "worker_ids": "[13, 11]"
+    },
+    {
+      "day": "2026-04-19",
+      "worker_ids": "[12, 3]"
+    },
+    {
+      "day": "2026-04-20",
+      "worker_ids": "[14, 2]"
+    },
+    {
+      "day": "2026-04-22",
+      "worker_ids": "[15, 4]"
+    },
+    {
+      "day": "2026-04-23",
+      "worker_ids": "[9, 6]"
+    },
+    {
+      "day": "2026-04-24",
+      "worker_ids": "[8, 7]"
+    },
+    {
+      "day": "2026-04-25",
+      "worker_ids": "[13, 11]"
+    },
+    {
+      "day": "2026-04-26",
+      "worker_ids": "[12, 3]"
+    },
+    {
+      "day": "2026-04-27",
+      "worker_ids": "[4, 14]"
+    },
+    {
+      "day": "2026-04-29",
+      "worker_ids": "[9, 10]"
+    },
+    {
+      "day": "2026-04-30",
+      "worker_ids": "[8, 1]"
+    },
+    {
+      "day": "2026-05-01",
+      "worker_ids": "[15, 5]"
+    },
+    {
+      "day": "2026-05-02",
+      "worker_ids": "[12, 13]"
+    },
+    {
+      "day": "2026-05-03",
+      "worker_ids": "[3, 11]"
+    },
+    {
+      "day": "2026-05-04",
+      "worker_ids": "[5, 6]"
+    },
+    {
+      "day": "2026-05-05",
+      "worker_ids": "[7, 9]"
+    },
+    {
+      "day": "2026-05-06",
+      "worker_ids": "[10, 8]"
+    },
+    {
+      "day": "2026-05-07",
+      "worker_ids": "[2, 1]"
+    },
+    {
+      "day": "2026-05-08",
+      "worker_ids": "[4, 14]"
+    },
+    {
+      "day": "2026-05-09",
+      "worker_ids": "[3, 13]"
+    },
+    {
+      "day": "2026-05-10",
+      "worker_ids": "[12, 11]"
+    },
+    {
+      "day": "2026-05-11",
+      "worker_ids": "[10, 15]"
+    },
+    {
+      "day": "2026-05-12",
+      "worker_ids": "[1, 14]"
+    },
+    {
+      "day": "2026-05-13",
+      "worker_ids": "[5, 8]"
+    },
+    {
+      "day": "2026-05-14",
+      "worker_ids": "[7, 2]"
+    },
+    {
+      "day": "2026-05-15",
+      "worker_ids": "[4, 9]"
+    },
+    {
+      "day": "2026-05-16",
+      "worker_ids": "[3, 13]"
+    },
+    {
+      "day": "2026-05-17",
+      "worker_ids": "[12, 11]"
+    },
+    {
+      "day": "2026-05-18",
+      "worker_ids": "[2, 14]"
+    },
+    {
+      "day": "2026-05-19",
+      "worker_ids": "[10, 1]"
+    },
+    {
+      "day": "2026-05-20",
+      "worker_ids": "[5, 8]"
+    },
+    {
+      "day": "2026-05-21",
+      "worker_ids": "[7, 4]"
+    },
+    {
+      "day": "2026-05-22",
+      "worker_ids": "[9, 6]"
+    },
+    {
+      "day": "2026-05-23",
+      "worker_ids": "[3, 13]"
+    },
+    {
+      "day": "2026-05-24",
+      "worker_ids": "[12, 11]"
+    },
+    {
+      "day": "2026-05-25",
+      "worker_ids": "[2, 1]"
+    },
+    {
+      "day": "2026-05-26",
+      "worker_ids": "[10, 8]"
+    },
+    {
+      "day": "2026-05-27",
+      "worker_ids": "[9, 14]"
+    },
+    {
+      "day": "2026-05-28",
+      "worker_ids": "[5, 7]"
+    },
+    {
+      "day": "2026-05-29",
+      "worker_ids": "[4, 6]"
+    },
+    {
+      "day": "2026-05-30",
+      "worker_ids": "[3, 15]"
+    },
+    {
+      "day": "2026-05-31",
+      "worker_ids": "[12, 11]"
+    },
+    {
+      "day": "2026-06-01",
+      "worker_ids": "[1, 14]"
+    },
+    {
+      "day": "2026-06-02",
+      "worker_ids": "[5, 4]"
+    },
+    {
+      "day": "2026-06-03",
+      "worker_ids": "[6, 8]"
+    },
+    {
+      "day": "2026-06-04",
+      "worker_ids": "[2, 10]"
+    },
+    {
+      "day": "2026-06-05",
+      "worker_ids": "[9, 15]"
+    },
+    {
+      "day": "2026-06-06",
+      "worker_ids": "[7, 13]"
+    },
+    {
+      "day": "2026-06-07",
+      "worker_ids": "[12, 11]"
+    },
+    {
+      "day": "2026-06-08",
+      "worker_ids": "[14, 2]"
+    },
+    {
+      "day": "2026-06-09",
+      "worker_ids": "[9, 15]"
+    },
+    {
+      "day": "2026-06-10",
+      "worker_ids": "[7, 10]"
+    },
+    {
+      "day": "2026-06-11",
+      "worker_ids": "[4, 5]"
+    },
+    {
+      "day": "2026-06-12",
+      "worker_ids": "[6, 8]"
+    },
+    {
+      "day": "2026-06-13",
+      "worker_ids": "[3, 13]"
+    },
+    {
+      "day": "2026-06-14",
+      "worker_ids": "[3, 12]"
+    },
+    {
+      "day": "2026-06-15",
+      "worker_ids": "[15, 9]"
+    },
+    {
+      "day": "2026-06-16",
+      "worker_ids": "[5, 14]"
+    },
+    {
+      "day": "2026-06-17",
+      "worker_ids": "[7, 2]"
+    },
+    {
+      "day": "2026-06-18",
+      "worker_ids": "[4, 8]"
+    },
+    {
+      "day": "2026-06-19",
+      "worker_ids": "[6, 1]"
+    },
+    {
+      "day": "2026-06-20",
+      "worker_ids": "[13, 11]"
+    },
+    {
+      "day": "2026-06-21",
+      "worker_ids": "[3, 12]"
+    },
+    {
+      "day": "2026-06-22",
+      "worker_ids": "[10, 1]"
+    },
+    {
+      "day": "2026-06-23",
+      "worker_ids": "[6, 15]"
+    },
+    {
+      "day": "2026-06-24",
+      "worker_ids": "[2, 5]"
+    },
+    {
+      "day": "2026-06-25",
+      "worker_ids": "[4, 8]"
+    },
+    {
+      "day": "2026-06-26",
+      "worker_ids": "[7, 9]"
+    },
+    {
+      "day": "2026-06-27",
+      "worker_ids": "[13, 11]"
+    },
+    {
+      "day": "2026-06-28",
+      "worker_ids": "[3, 7]"
+    },
+    {
+      "day": "2026-06-29",
+      "worker_ids": "[10, 14]"
+    },
+    {
+      "day": "2026-06-30",
+      "worker_ids": "[6, 1]"
+    },
+    {
+      "day": "2026-07-01",
+      "worker_ids": "[5, 8]"
+    },
+    {
+      "day": "2026-07-02",
+      "worker_ids": "[2, 15]"
+    },
+    {
+      "day": "2026-07-03",
+      "worker_ids": "[4, 9]"
+    },
+    {
+      "day": "2026-07-04",
+      "worker_ids": "[13, 11]"
+    },
+    {
+      "day": "2026-07-05",
+      "worker_ids": "[3, 12]"
+    },
+    {
+      "day": "2026-07-06",
+      "worker_ids": "[10, 15]"
+    },
+    {
+      "day": "2026-07-07",
+      "worker_ids": "[7, 14]"
+    },
+    {
+      "day": "2026-07-08",
+      "worker_ids": "[5, 6]"
+    },
+    {
+      "day": "2026-07-09",
+      "worker_ids": "[2, 9]"
+    },
+    {
+      "day": "2026-07-10",
+      "worker_ids": "[8, 3]"
+    },
+    {
+      "day": "2026-07-11",
+      "worker_ids": "[11, 13]"
+    },
+    {
+      "day": "2026-07-12",
+      "worker_ids": "[12, 11]"
+    },
+    {
+      "day": "2026-07-13",
+      "worker_ids": "[10, 14]"
+    },
+    {
+      "day": "2026-07-14",
+      "worker_ids": "[8, 1]"
+    },
+    {
+      "day": "2026-07-15",
+      "worker_ids": "[5, 9]"
+    },
+    {
+      "day": "2026-07-16",
+      "worker_ids": "[2, 7]"
+    },
+    {
+      "day": "2026-07-17",
+      "worker_ids": "[6, 4]"
+    },
+    {
+      "day": "2026-07-18",
+      "worker_ids": "[13, 3]"
+    },
+    {
+      "day": "2026-07-19",
+      "worker_ids": "[12, 11]"
+    },
+    {
+      "day": "2026-07-20",
+      "worker_ids": "[1, 14]"
+    },
+    {
+      "day": "2026-07-21",
+      "worker_ids": "[10, 9]"
+    },
+    {
+      "day": "2026-07-22",
+      "worker_ids": "[5, 6]"
+    },
+    {
+      "day": "2026-07-23",
+      "worker_ids": "[2, 7]"
+    },
+    {
+      "day": "2026-07-24",
+      "worker_ids": "[4, 15]"
+    },
+    {
+      "day": "2026-07-25",
+      "worker_ids": "[3, 8]"
+    },
+    {
+      "day": "2026-07-26",
+      "worker_ids": "[12, 11]"
+    },
+    {
+      "day": "2026-07-27",
+      "worker_ids": "[1, 14]"
+    },
+    {
+      "day": "2026-07-28",
+      "worker_ids": "[10, 1]"
+    },
+    {
+      "day": "2026-07-29",
+      "worker_ids": "[8, 9]"
+    },
+    {
+      "day": "2026-07-30",
+      "worker_ids": "[2, 5]"
+    },
+    {
+      "day": "2026-07-31",
+      "worker_ids": "[4, 15]"
+    },
+    {
+      "day": "2026-08-01",
+      "worker_ids": "[13, 3]"
+    },
+    {
+      "day": "2026-08-02",
+      "worker_ids": "[12, 11]"
+    },
+    {
+      "day": "2026-08-03",
+      "worker_ids": "[7, 14]"
+    },
+    {
+      "day": "2026-08-04",
+      "worker_ids": "[10, 4]"
+    },
+    {
+      "day": "2026-08-05",
+      "worker_ids": "[6, 1]"
+    },
+    {
+      "day": "2026-08-06",
+      "worker_ids": "[2, 5]"
+    },
+    {
+      "day": "2026-08-07",
+      "worker_ids": "[8, 9]"
+    },
+    {
+      "day": "2026-08-08",
+      "worker_ids": "[3, 13]"
+    },
+    {
+      "day": "2026-08-09",
+      "worker_ids": "[12, 11]"
+    },
+    {
+      "day": "2026-08-10",
+      "worker_ids": "[9, 2]"
+    },
+    {
+      "day": "2026-08-11",
+      "worker_ids": "[10, 8]"
+    },
+    {
+      "day": "2026-08-12",
+      "worker_ids": "[6, 7]"
+    },
+    {
+      "day": "2026-08-13",
+      "worker_ids": "[5, 4]"
+    },
+    {
+      "day": "2026-08-14",
+      "worker_ids": "[1, 14]"
+    },
+    {
+      "day": "2026-08-15",
+      "worker_ids": "[3, 13]"
+    },
+    {
+      "day": "2026-08-16",
+      "worker_ids": "[3, 11]"
+    },
+    {
+      "day": "2026-08-17",
+      "worker_ids": "[10, 1]"
+    },
+    {
+      "day": "2026-08-18",
+      "worker_ids": "[6, 14]"
+    },
+    {
+      "day": "2026-08-19",
+      "worker_ids": "[8, 2]"
+    },
+    {
+      "day": "2026-08-20",
+      "worker_ids": "[5, 4]"
+    },
+    {
+      "day": "2026-08-21",
+      "worker_ids": "[7, 9]"
+    },
+    {
+      "day": "2026-08-22",
+      "worker_ids": "[13, 12]"
+    },
+    {
+      "day": "2026-08-23",
+      "worker_ids": "[3, 11]"
+    },
+    {
+      "day": "2026-08-24",
+      "worker_ids": "[5, 2]"
+    },
+    {
+      "day": "2026-08-25",
+      "worker_ids": "[9, 14]"
+    },
+    {
+      "day": "2026-08-26",
+      "worker_ids": "[8, 4]"
+    },
+    {
+      "day": "2026-08-27",
+      "worker_ids": "[6, 10]"
+    },
+    {
+      "day": "2026-08-28",
+      "worker_ids": "[1, 7]"
+    },
+    {
+      "day": "2026-08-29",
+      "worker_ids": "[13, 12]"
+    },
+    {
+      "day": "2026-08-30",
+      "worker_ids": "[3, 11]"
+    },
+    {
+      "day": "2026-08-31",
+      "worker_ids": "[9, 14]"
+    },
+    {
+      "day": "2026-09-01",
+      "worker_ids": "[8, 1]"
+    },
+    {
+      "day": "2026-09-02",
+      "worker_ids": "[5, 10]"
+    },
+    {
+      "day": "2026-09-03",
+      "worker_ids": "[6, 2]"
+    },
+    {
+      "day": "2026-09-04",
+      "worker_ids": "[4, 7]"
+    },
+    {
+      "day": "2026-09-05",
+      "worker_ids": "[12, 13]"
+    },
+    {
+      "day": "2026-09-06",
+      "worker_ids": "[12, 7]"
+    },
+    {
+      "day": "2026-09-07",
+      "worker_ids": "[9, 6]"
+    },
+    {
+      "day": "2026-09-08",
+      "worker_ids": "[10, 1]"
+    },
+    {
+      "day": "2026-09-09",
+      "worker_ids": "[5, 4]"
+    },
+    {
+      "day": "2026-09-10",
+      "worker_ids": "[8, 2]"
+    },
+    {
+      "day": "2026-09-11",
+      "worker_ids": "[14, 3]"
+    },
+    {
+      "day": "2026-09-12",
+      "worker_ids": "[11, 13]"
+    },
+    {
+      "day": "2026-09-13",
+      "worker_ids": "[12, 11]"
+    },
+    {
+      "day": "2026-09-14",
+      "worker_ids": "[4, 14]"
+    },
+    {
+      "day": "2026-09-15",
+      "worker_ids": "[10, 2]"
+    },
+    {
+      "day": "2026-09-16",
+      "worker_ids": "[8, 4]"
+    },
+    {
+      "day": "2026-09-17",
+      "worker_ids": "[1, 3]"
+    },
+    {
+      "day": "2026-09-18",
+      "worker_ids": "[9, 5]"
+    },
+    {
+      "day": "2026-09-19",
+      "worker_ids": "[12, 13]"
+    },
+    {
+      "day": "2026-09-20",
+      "worker_ids": "[3, 11]"
+    },
+    {
+      "day": "2026-09-21",
+      "worker_ids": "[14, 1]"
+    },
+    {
+      "day": "2026-09-22",
+      "worker_ids": "[10, 2]"
+    },
+    {
+      "day": "2026-09-23",
+      "worker_ids": "[8, 4]"
+    },
+    {
+      "day": "2026-09-24",
+      "worker_ids": "[7, 5]"
+    },
+    {
+      "day": "2026-09-25",
+      "worker_ids": "[9, 6]"
+    },
+    {
+      "day": "2026-09-26",
+      "worker_ids": "[3, 13]"
+    },
+    {
+      "day": "2026-09-27",
+      "worker_ids": "[12, 11]"
+    },
+    {
+      "day": "2026-09-28",
+      "worker_ids": "[7, 2]"
+    },
+    {
+      "day": "2026-09-29",
+      "worker_ids": "[10, 8]"
+    },
+    {
+      "day": "2026-09-30",
+      "worker_ids": "[9, 1]"
+    },
+    {
+      "day": "2026-10-01",
+      "worker_ids": "[4, 5]"
+    },
+    {
+      "day": "2026-10-02",
+      "worker_ids": "[14, 6]"
+    },
+    {
+      "day": "2026-10-03",
+      "worker_ids": "[3, 13]"
+    },
+    {
+      "day": "2026-10-04",
+      "worker_ids": "[11, 12]"
+    },
+    {
+      "day": "2026-10-05",
+      "worker_ids": "[8, 2]"
+    },
+    {
+      "day": "2026-10-06",
+      "worker_ids": "[5, 14]"
+    },
+    {
+      "day": "2026-10-07",
+      "worker_ids": "[3, 6]"
+    },
+    {
+      "day": "2026-10-08",
+      "worker_ids": "[10, 1]"
+    },
+    {
+      "day": "2026-10-09",
+      "worker_ids": "[9, 4]"
+    },
+    {
+      "day": "2026-10-10",
+      "worker_ids": "[7, 13]"
+    },
+    {
+      "day": "2026-10-11",
+      "worker_ids": "[12, 11]"
+    },
+    {
+      "day": "2026-10-12",
+      "worker_ids": "[5, 2]"
+    },
+    {
+      "day": "2026-10-13",
+      "worker_ids": "[9, 14]"
+    },
+    {
+      "day": "2026-10-14",
+      "worker_ids": "[8, 7]"
+    },
+    {
+      "day": "2026-10-15",
+      "worker_ids": "[10, 4]"
+    },
+    {
+      "day": "2026-10-16",
+      "worker_ids": "[6, 1]"
+    },
+    {
+      "day": "2026-10-17",
+      "worker_ids": "[3, 13]"
+    },
+    {
+      "day": "2026-10-18",
+      "worker_ids": "[3, 11]"
+    },
+    {
+      "day": "2026-10-19",
+      "worker_ids": "[14, 1]"
+    },
+    {
+      "day": "2026-10-20",
+      "worker_ids": "[10, 5]"
+    },
+    {
+      "day": "2026-10-21",
+      "worker_ids": "[9, 2]"
+    },
+    {
+      "day": "2026-10-22",
+      "worker_ids": "[4, 6]"
+    },
+    {
+      "day": "2026-10-23",
+      "worker_ids": "[8, 7]"
+    },
+    {
+      "day": "2026-10-24",
+      "worker_ids": "[12, 13]"
+    },
+    {
+      "day": "2026-10-25",
+      "worker_ids": "[3, 11]"
+    },
+    {
+      "day": "2026-10-26",
+      "worker_ids": "[10, 5]"
+    },
+    {
+      "day": "2026-10-27",
+      "worker_ids": "[1, 2]"
+    },
+    {
+      "day": "2026-10-28",
+      "worker_ids": "[4, 14]"
+    },
+    {
+      "day": "2026-10-29",
+      "worker_ids": "[8, 6]"
+    },
+    {
+      "day": "2026-10-30",
+      "worker_ids": "[13, 7]"
+    },
+    {
+      "day": "2026-10-31",
+      "worker_ids": "[9, 12]"
+    },
+    {
+      "day": "2026-11-01",
+      "worker_ids": "[14, 11]"
+    },
+    {
+      "day": "2026-11-02",
+      "worker_ids": "[10, 6]"
+    },
+    {
+      "day": "2026-11-04",
+      "worker_ids": "[1, 5]"
+    },
+    {
+      "day": "2026-11-05",
+      "worker_ids": "[8, 2]"
+    },
+    {
+      "day": "2026-11-06",
+      "worker_ids": "[9, 4]"
+    },
+    {
+      "day": "2026-11-07",
+      "worker_ids": "[12, 13]"
+    },
+    {
+      "day": "2026-11-08",
+      "worker_ids": "[7, 12]"
+    },
+    {
+      "day": "2026-11-09",
+      "worker_ids": "[10, 4]"
+    },
+    {
+      "day": "2026-11-11",
+      "worker_ids": "[6, 5]"
+    },
+    {
+      "day": "2026-11-12",
+      "worker_ids": "[2, 1]"
+    },
+    {
+      "day": "2026-11-13",
+      "worker_ids": "[8, 9]"
+    },
+    {
+      "day": "2026-11-14",
+      "worker_ids": "[14, 13]"
+    },
+    {
+      "day": "2026-11-15",
+      "worker_ids": "[11, 12]"
+    },
+    {
+      "day": "2026-11-16",
+      "worker_ids": "[10, 14]"
+    },
+    {
+      "day": "2026-11-18",
+      "worker_ids": "[8, 5]"
+    },
+    {
+      "day": "2026-11-19",
+      "worker_ids": "[1, 2]"
+    },
+    {
+      "day": "2026-11-20",
+      "worker_ids": "[6, 4]"
+    },
+    {
+      "day": "2026-11-21",
+      "worker_ids": "[13, 7]"
+    },
+    {
+      "day": "2026-11-22",
+      "worker_ids": "[11, 12]"
+    },
+    {
+      "day": "2026-11-23",
+      "worker_ids": "[2, 1]"
+    },
+    {
+      "day": "2026-11-25",
+      "worker_ids": "[4, 14]"
+    },
+    {
+      "day": "2026-11-26",
+      "worker_ids": "[9, 3]"
+    },
+    {
+      "day": "2026-11-27",
+      "worker_ids": "[10, 5]"
+    },
+    {
+      "day": "2026-11-28",
+      "worker_ids": "[7, 13]"
+    },
+    {
+      "day": "2026-11-29",
+      "worker_ids": "[11, 12]"
+    },
+    {
+      "day": "2026-11-30",
+      "worker_ids": "[2, 7]"
+    },
+    {
+      "day": "2026-12-02",
+      "worker_ids": "[9, 10]"
+    },
+    {
+      "day": "2026-12-03",
+      "worker_ids": "[8, 1]"
+    },
+    {
+      "day": "2026-12-04",
+      "worker_ids": "[4]"
+    },
+    {
+      "day": "2026-12-05",
+      "worker_ids": "[5, 13]"
+    },
+    {
+      "day": "2026-12-06",
+      "worker_ids": "[12, 11]"
+    },
+    {
+      "day": "2026-12-07",
+      "worker_ids": "[14, 7]"
+    },
+    {
+      "day": "2026-12-09",
+      "worker_ids": "[8, 2]"
+    },
+    {
+      "day": "2026-12-10",
+      "worker_ids": "[5, 1]"
+    },
+    {
+      "day": "2026-12-11",
+      "worker_ids": "[9, 6]"
+    },
+    {
+      "day": "2026-12-12",
+      "worker_ids": "[3, 13]"
+    },
+    {
+      "day": "2026-12-13",
+      "worker_ids": "[12, 11]"
+    },
+    {
+      "day": "2026-12-14",
+      "worker_ids": "[4, 14]"
+    },
+    {
+      "day": "2026-12-15",
+      "worker_ids": "[10, 5]"
+    },
+    {
+      "day": "2026-12-16",
+      "worker_ids": "[2, 1]"
+    },
+    {
+      "day": "2026-12-17",
+      "worker_ids": "[8, 9]"
+    },
+    {
+      "day": "2026-12-18",
+      "worker_ids": "[7, 6]"
+    },
+    {
+      "day": "2026-12-19",
+      "worker_ids": "[3, 13]"
+    },
+    {
+      "day": "2026-12-20",
+      "worker_ids": "[3, 2]"
+    },
+    {
+      "day": "2026-12-21",
+      "worker_ids": "[10, 4]"
+    },
+    {
+      "day": "2026-12-22",
+      "worker_ids": "[5, 14]"
+    },
+    {
+      "day": "2026-12-23",
+      "worker_ids": "[9, 7]"
+    },
+    {
+      "day": "2026-12-24",
+      "worker_ids": "[8, 11]"
+    },
+    {
+      "day": "2026-12-25",
+      "worker_ids": "[1, 6]"
+    },
+    {
+      "day": "2026-12-26",
+      "worker_ids": "[13, 12]"
+    },
+    {
+      "day": "2026-12-27",
+      "worker_ids": "[3, 11]"
+    },
+    {
+      "day": "2026-12-28",
+      "worker_ids": "[10, 4]"
+    },
+    {
+      "day": "2026-12-29",
+      "worker_ids": "[1, 6]"
+    },
+    {
+      "day": "2026-12-30",
+      "worker_ids": "[9, 5]"
+    },
+    {
+      "day": "2026-12-31",
+      "worker_ids": "[8, 7]"
+    }
+  ],
   "settings": []
 }

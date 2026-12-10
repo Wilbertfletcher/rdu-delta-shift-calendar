@@ -188,10 +188,10 @@ def test_seed_loads_only_into_empty_database(tmp_path):
     seed = Path(__file__).resolve().parent.parent / "seed" / "seed.json"
     s = Store(tmp_path / "s.db")
     assert s.load_seed_if_empty(seed)
-    assert len(s.list_workers()) == 14 and len(s.list_flight_days()) == 90
+    assert len(s.list_workers()) == 15 and len(s.list_flight_days()) == 90 + 343
     s.delete_worker(s.list_workers()[0].id)
     assert not s.load_seed_if_empty(seed)  # never overwrites existing data
-    assert len(s.list_workers()) == 13
+    assert len(s.list_workers()) == 14
 
 
 def test_seed_weekend_crew(tmp_path):
@@ -199,12 +199,28 @@ def test_seed_weekend_crew(tmp_path):
     from pathlib import Path
     s = Store(tmp_path / "s.db")
     s.import_json((Path(__file__).resolve().parent.parent / "seed" / "seed.json").read_text())
-    fl = s.list_flight_days()
+    fl = {d: f for d, f in s.list_flight_days().items() if d.year == 2027}  # 2026 is hand-written history
     plans = plan_days(sorted(fl), s.list_workers(), s.list_departments(), fl)
     sat = Counter(w.name for p in plans if p.needed and p.day.weekday() == 5 for w in p.assigned)
     sun = Counter(w.name for p in plans if p.needed and p.day.weekday() == 6 for w in p.assigned)
     assert set(sat) == {"Cates", "Kendili"}
     assert set(sun) == {"Fletcher", "Hash"}
+
+
+def test_seed_2026_rosters_come_from_the_sheets(tmp_path):
+    from pathlib import Path
+    s = Store(tmp_path / "s.db")
+    s.import_json((Path(__file__).resolve().parent.parent / "seed" / "seed.json").read_text())
+    names = {w.id: w.name for w in s.list_workers()}
+    ov = {d: [names[i] for i in ids] for d, ids in s.list_overrides().items() if d.year == 2026}
+    assert len(ov) == 343
+    assert ov[date(2026, 1, 1)] == ["Smith", "Vonderhide"]  # "Kenny" on the sheets
+    assert ov[date(2026, 12, 4)] == ["Kochies"]  # Killin crossed out
+    assert date(2026, 1, 6) not in ov  # Tuesday, no flights
+    fl = s.list_flight_days()
+    plans = plan_days(sorted(d for d in fl if d.year == 2026), s.list_workers(), s.list_departments(), fl,
+                      overrides=s.list_overrides())
+    assert all(p.edited for p in plans if p.needed)
 
 
 def test_trade_swap_and_cover():
