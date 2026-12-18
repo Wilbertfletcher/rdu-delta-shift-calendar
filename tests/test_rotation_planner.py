@@ -259,3 +259,35 @@ def test_override_storage(tmp_path):
     assert s.list_overrides() == {ANCHOR: [bob]}
     s.clear_override(ANCHOR)
     assert s.list_overrides() == {}
+
+
+def test_admin_worker_table_edits(tmp_path):
+    from pathlib import Path
+    from rdu_delta import worker_table as wt
+    s = Store(tmp_path / "s.db")
+    s.import_json((Path(__file__).resolve().parent.parent / "seed" / "seed.json").read_text())
+    workers, depts = s.list_workers(), s.list_departments()
+    rows = wt.to_rows(workers, depts)
+    assert wt.from_rows(rows, workers, depts) == ([], [])  # untouched table changes nothing
+    d4896 = next(d for d in depts if d.schedule == "48/96")
+    v = next(r for r in rows if r["Name"] == "Venegas")
+    v.update(Department=wt.dept_label(d4896), Shift="C", Phone="555-0100")
+    c = next(r for r in rows if r["Name"] == "Cates")
+    c["Only works"] = ["Saturday"]
+    rows.append({"id": float("nan"), "Name": "New Person", "Department": wt.NO_DEPT, "Shift": wt.NO_SHIFT,
+                 "Only works": ["Sunday"], "Prefers": [], "Phone": None, "Notes": None})
+    rows.append({"id": None, "Name": None, "Department": None, "Shift": None,
+                 "Only works": [], "Prefers": [], "Phone": None, "Notes": None})  # blank row ignored
+    changed, errors = wt.from_rows(rows, workers, depts)
+    assert errors == []
+    for w in changed:
+        s.save_worker(w)
+    by = {w.name: w for w in s.list_workers()}
+    assert (by["Venegas"].department_id, by["Venegas"].shift, by["Venegas"].phone) == (d4896.id, "C", "555-0100")
+    assert by["Cates"].available_weekdays == [5] and by["Cates"].preferred_weekdays == [5]
+    assert by["New Person"].available_weekdays == [6] and not by["New Person"].on_fire_shift
+    # A department without a shift, or a duplicate name, is refused.
+    v["Shift"] = wt.NO_SHIFT
+    rows[-2]["Name"] = "Cates"
+    _, errors = wt.from_rows(rows, s.list_workers(), depts)
+    assert len(errors) == 2

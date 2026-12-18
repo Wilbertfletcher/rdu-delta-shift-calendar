@@ -8,7 +8,6 @@ from __future__ import annotations
 import calendar
 import html
 import os
-from dataclasses import replace
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -26,6 +25,7 @@ from rdu_delta.rotation import (
 )
 from rdu_delta.remote import GitHubFile, SyncStatus, attach
 from rdu_delta.storage import Department, FlightDay, Store, Worker
+from rdu_delta import worker_table
 
 st.set_page_config(page_title="RDU Delta Shift Calendar", page_icon="✈️", layout="wide")
 
@@ -658,6 +658,14 @@ def admin_departments() -> None:
         "against your real department calendar."
     )
     departments = store.list_departments()
+    people = store.list_workers()
+    if departments:
+        st.dataframe(pd.DataFrame([{
+            "Department": d.name, "Schedule": d.schedule,
+            **{f"{s} shift": ", ".join(w.name for w in people if w.department_id == d.id and w.shift == s)
+               for s in SHIFTS},
+        } for d in departments]), hide_index=True, width="stretch")
+        st.caption("To move a person to another department or shift, use the Workers tab.")
     options = ["➕ New department"] + [d.name for d in departments]
     choice = st.selectbox("Department", options)
     existing = next((d for d in departments if d.name == choice), None)
@@ -712,94 +720,82 @@ def admin_departments() -> None:
 
 def admin_workers() -> None:
     st.subheader("Workers")
+    st.caption(
+        "Click any cell to change it — name, fire department (with its schedule), shift, the days "
+        "they can work, phone or notes — then press **Save changes**. Add someone in the empty row "
+        "at the bottom. Need a schedule that isn't listed? Add a department on the Fire departments tab."
+    )
     workers = store.list_workers()
-    depts = {d.id: d.name for d in store.list_departments()}
-    if not workers:
-        st.info("No workers have signed up yet.")
-        return
-    st.dataframe(pd.DataFrame({
-        "Name": [w.name for w in workers],
-        "Department": [depts.get(w.department_id, "?") if w.on_fire_shift else "No fire shift"
-                       for w in workers],
-        "Shift": [w.shift or "—" for w in workers],
-        "Only works": [", ".join(SHORT_WEEKDAYS[i] for i in w.available_weekdays) or "Any day"
-                       for w in workers],
-        "Preferred weekdays": [", ".join(SHORT_WEEKDAYS[i] for i in w.preferred_weekdays) for w in workers],
-        "Preferred dates": [", ".join(d.strftime("%m/%d") for d in w.preferred_dates if d >= date.today())
-                            for w in workers],
-        "Can't work": [", ".join(d.strftime("%m/%d") for d in w.unavailable_dates if d >= date.today())
-                       for w in workers],
-        "Phone": [w.phone for w in workers],
-        "Notes": [w.notes for w in workers],
-    }), hide_index=True, width="stretch")
-    admin_edit_worker(workers)
+    departments = store.list_departments()
+    for msg in st.session_state.pop("workers_saved", []):
+        if msg.startswith("⚠"):
+            st.warning(msg)
+        else:
+            st.success(msg)
+
+    df = pd.DataFrame(worker_table.to_rows(workers, departments),
+                      columns=["id", "Name", "Department", "Shift", "Only works", "Prefers", "Phone", "Notes"])
+    weekday_opts = list(WEEKDAYS)
+    edited = st.data_editor(
+        df, key=f"workers_table_{st.session_state.get('workers_rev', 0)}",
+        num_rows="add", hide_index=True, width="stretch", height=35 * (len(df) + 2) + 3,
+        column_order=["Name", "Department", "Shift", "Only works", "Prefers", "Phone", "Notes"],
+        column_config={
+            "Name": st.column_config.TextColumn(required=True),
+            "Department": st.column_config.SelectboxColumn(
+                "Fire department (schedule)", width="large", required=True,
+                options=[worker_table.dept_label(d) for d in departments] + [worker_table.NO_DEPT]),
+            "Shift": st.column_config.SelectboxColumn(
+                options=list(SHIFTS) + [worker_table.NO_SHIFT], width="small", required=True,
+                help="A, B or C. Use — for people not on a fire shift."),
+            "Only works": st.column_config.MultiselectColumn(
+                "Only works (empty = any day)", options=weekday_opts),
+            "Prefers": st.column_config.MultiselectColumn("Prefers these days", options=weekday_opts),
+        },
+    )
+    if st.button("Save changes", type="primary", key="save_workers"):
+        changed, errors = worker_table.from_rows(edited.to_dict("records"), workers, departments)
+        if errors:
+            for e in errors:
+                st.error(e)
+            st.caption("Nothing was saved — fix the rows above and press Save again.")
+        elif not changed:
+            st.info("No changes to save.")
+        else:
+            by_id = {d.id: d for d in departments}
+            overrides = store.list_overrides()
+            msgs = []
+            for w in changed:
+                store.save_worker(w)
+                if w.id is None:
+                    continue
+                clashes = [d for d, ids in overrides.items() if d >= date.today() and w.id in ids and (
+                    worker_on_fire_duty(w, by_id.get(w.department_id), d, rest_day_after())
+                    or not works_that_weekday(w, d))]
+                if clashes:
+                    msgs.append(f"⚠ {w.name} is still on the roster for {len(clashes)} hand-set day(s) that "
+                                "clash with the new setting: " + ", ".join(fmt(d) for d in clashes[:8])
+                                + (" …" if len(clashes) > 8 else "") + ". Fix them on the ✏️ Edit roster tab.")
+            msgs.insert(0, "Saved: " + ", ".join(w.name for w in changed) + ".")
+            st.session_state["workers_saved"] = msgs
+            # New key = fresh table showing what was saved.
+            st.session_state["workers_rev"] = st.session_state.get("workers_rev", 0) + 1
+            st.rerun()
+
+    with st.expander("Preferred / can't-work dates (workers set these on the sign-up page)"):
+        st.dataframe(pd.DataFrame({
+            "Name": [w.name for w in workers],
+            "Preferred dates": [", ".join(d.strftime("%m/%d") for d in w.preferred_dates if d >= date.today())
+                                for w in workers],
+            "Can't work": [", ".join(d.strftime("%m/%d") for d in w.unavailable_dates if d >= date.today())
+                           for w in workers],
+        }), hide_index=True, width="stretch")
+
     st.divider()
     gone = st.selectbox("Remove a worker", ["—"] + [w.name for w in workers])
     if gone != "—" and st.button(f"Remove {gone}"):
         store.delete_worker(next(w.id for w in workers if w.name == gone))
         st.rerun()
-
-
-def admin_edit_worker(workers: list[Worker]) -> None:
-    """Admin form to change a person's fire department (and so their schedule) and shift."""
-    st.markdown("#### Change someone's fire department, schedule or shift")
-    departments = store.list_departments()
-    by_id = {d.id: d for d in departments}
-    choice = st.selectbox("Person", [w.name for w in workers], key="aw_pick")
-    w = next(x for x in workers if x.name == choice)
-    k = f"aw{w.id}"  # fresh widget state per person
-
-    name = st.text_input("Name", value=w.name, key=f"{k}_name")
-    dept_ids: list[int | None] = [d.id for d in departments] + [None]
-    dept_id = st.selectbox(
-        "Fire department and schedule", dept_ids,
-        index=dept_ids.index(w.department_id) if w.department_id in dept_ids else len(dept_ids) - 1,
-        format_func=lambda i: f"{by_id[i].name} — {by_id[i].schedule}" if i is not None
-        else "Not on a fire shift (weekends / set days only)",
-        key=f"{k}_dept",
-        help="The schedule belongs to the department. Need a schedule that isn't listed? "
-             "Add a department for it on the Fire departments tab.",
-    )
-    dept = by_id.get(dept_id)
-    if dept:
-        st.caption(f"**{dept.schedule}** — {SCHEDULE_DESCRIPTIONS.get(dept.schedule, '')}")
-        shift = st.radio("Shift", SHIFTS, horizontal=True,
-                         index=SHIFTS.index(w.shift) if w.shift in SHIFTS else 0, key=f"{k}_shift")
-    else:
-        shift = None
-    only_days = st.multiselect(
-        "Only available on these days of the week (empty = any day)", range(7),
-        default=w.available_weekdays, format_func=lambda i: WEEKDAYS[i], key=f"{k}_av")
-
-    new = replace(w, name=name.strip(), department_id=dept_id, shift=shift,
-                  available_weekdays=list(only_days))
-    if dept:
-        pattern = pattern_for(dept.schedule, dept.custom_pattern)
-        nxt = [date.today() + timedelta(days=i) for i in range(21)]
-        st.markdown("**Next 3 weeks with this setting** (🚒 = fire duty)")
-        st.markdown(" ".join(
-            f"`{d.strftime('%a %m/%d')}{' 🚒' if shift_on_duty(d, pattern, dept.anchor_date) == shift else ''}`"
-            for d in nxt))
-
-    # Hand-set roster days already on the books that the new setting would clash with.
-    clashes = [d for d, ids in store.list_overrides().items()
-               if d >= date.today() and w.id in ids
-               and (worker_on_fire_duty(new, dept, d, rest_day_after()) or not works_that_weekday(new, d))]
-    if clashes:
-        st.warning(f"{w.name} is already on the roster for {len(clashes)} upcoming day(s) that clash "
-                   "with this setting: " + ", ".join(fmt(d) for d in clashes[:10])
-                   + (" …" if len(clashes) > 10 else "")
-                   + ". Saving keeps them on those days — fix them on the ✏️ Edit roster tab.")
-
-    if st.button(f"Save changes to {w.name}", type="primary", key=f"{k}_save"):
-        if not new.name:
-            st.error("Enter a name.")
-        elif any(x.name.lower() == new.name.lower() and x.id != w.id for x in workers):
-            st.error("Someone else already has that name.")
-        else:
-            store.save_worker(new)
-            st.success(f"Saved {new.name}.")
-            st.rerun()
 
 
 def admin_settings() -> None:
